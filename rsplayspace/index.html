@@ -19,23 +19,29 @@
 <meta property="og:url" content="https://rsvr-apps.github.io/rsplayspace/">
 <meta property="og:image" content="https://rsvr-apps.github.io/img/rsplayspace-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RSPlayspace", "url": "https://rsvr-apps.github.io/rsplayspace/", "description": "RSPlayspace moves, turns and levels your SteamVR playspace: grab the world, turn, fix the floor, auto-turn at walls. A free, open-source OpenVR Advanced Settings alternative.", "operatingSystem": "Windows", "applicationCategory": "UtilitiesApplication", "softwareVersion": "0.1.0-beta.4", "license": "https://opensource.org/licenses/MIT", "downloadUrl": "https://github.com/rsvr-apps/RSPlayspace/releases", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RSPlayspace", "url": "https://rsvr-apps.github.io/rsplayspace/", "description": "RSPlayspace moves, turns and levels your SteamVR playspace: grab the world, turn, fix the floor, auto-turn at walls. A free, open-source OpenVR Advanced Settings alternative.", "operatingSystem": "Windows", "applicationCategory": "UtilitiesApplication", "softwareVersion": "0.1.0-beta.4", "license": "https://opensource.org/licenses/MIT", "downloadUrl": "https://github.com/rsvr-apps/RSPlayspace/releases", "screenshot": "https://rsvr-apps.github.io/img/rsplayspace-dashboard-move.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="../"><img src="../img/rsvr-apps-logo.png" width="28" height="28" alt="">rsvr-apps</a><a href="https://github.com/rsvr-apps">GitHub</a></header>
+<header class="wrap top"><a class="brand" href="../"><img src="../img/rsvr-apps-logo.png" width="28" height="28" alt="">rsvr-apps</a><nav><a href="../rsoverlay/">RSOverlay</a><a href="../rsplayspace/">RSPlayspace</a><a href="../rsfacetracking/">RSFaceTracking</a><a href="https://github.com/rsvr-apps">GitHub</a></nav></header>
 <main class="wrap">
-<p class="crumb"><a href="../">rsvr-apps</a></p>
+<div class="hero">
 <img class="logo" src="../img/rsplayspace-logo.png" width="72" height="72" alt="">
-<h1>RSPlayspace</h1>
-<p class="line">Move, turn and level your SteamVR playspace. <span class="muted">Alternative to OVR Advanced Settings.</span></p>
-<p class="buttons"><a class="btn" href="https://github.com/rsvr-apps/RSPlayspace/releases">Download</a> <a class="btn ghost" href="https://github.com/rsvr-apps/RSPlayspace">GitHub</a></p>
-<p class="muted small">Beta 0.1.0-beta.4 for Windows and SteamVR.</p>
-<img class="shot" src="../img/rsplayspace-dashboard-move.webp" width="1280" height="720" alt="RSPlayspace in the SteamVR dashboard">
-<ul><li>Grab the world and pull yourself around</li><li>Snap or smooth turn</li><li>Fix the floor height</li><li>Auto-turn when you walk up to a wall</li><li>Keeps your offset when the headset recenters itself (Steam Frame)</li><li>Brings over your OVR Advanced Settings settings</li></ul>
-<h2>Why</h2>
+<div><h1>RSPlayspace</h1><p class="alt">Free alternative to OVR Advanced Settings</p></div>
+</div>
+<p class="line">Move, turn and level your SteamVR playspace.</p>
+<p class="buttons"><a class="btn" href="https://github.com/rsvr-apps/RSPlayspace/releases">Download</a><a class="btn ghost" href="https://github.com/rsvr-apps/RSPlayspace">GitHub</a></p>
+<p class="muted small">Free beta 0.1.0-beta.4 · Windows · SteamVR · or get it with <a href="../rsvr-setup/">RSVR Setup</a></p>
+<img class="shot" src="../img/rsplayspace-dashboard-move.webp" width="1280" height="720" alt="RSPlayspace&#x27;s Move page in the SteamVR dashboard">
+<h2>What it does</h2>
+<div class="feats"><section class="feat"><h3>Move</h3><ul><li>Hold the grab button and pull the world around you, hand over hand</li><li>Optionally turn the world with your wrist</li><li>See and nudge your offset in 10 cm steps</li><li>Save offsets by name and bring the last one back at start</li></ul></section><section class="feat"><h3>Turn</h3><ul><li>Snap or smooth turn, bound in SteamVR&#x27;s controller bindings</li><li>Auto-turn: walk up to a wall and the world turns with you</li><li>It turns the way that untwists your cable, and counts your turns</li></ul></section><section class="feat"><h3>Floor</h3><ul><li>Lay a controller on the floor and press Fix floor</li><li>Undo puts your room setup back exactly as it was</li></ul></section><section class="feat"><h3>Headsets that recenter themselves</h3><ul><li>The Steam Frame and other inside-out headsets recenter on their own</li><li>RSPlayspace keeps your offset through that</li></ul></section></div>
+<p class="coming">Coming from OVR Advanced Settings? Your settings and saved offsets come over on first start, and RSPlayspace can turn OVRAS&#x27;s autostart off so the two don&#x27;t fight.</p>
+<h2>Screenshots</h2>
+<div class="gallery"><figure><img class="" src="../img/rsplayspace-dashboard-turn.webp" width="1280" height="720" alt="Snap and smooth turn" loading="lazy"><figcaption>Snap and smooth turn</figcaption></figure><figure><img class="" src="../img/rsplayspace-dashboard-autoturn.webp" width="1280" height="720" alt="Auto-turn at walls" loading="lazy"><figcaption>Auto-turn at walls</figcaption></figure><figure><img class="" src="../img/rsplayspace-dashboard-floor.webp" width="1280" height="720" alt="Fix floor" loading="lazy"><figcaption>Fix floor</figcaption></figure><figure><img class="" src="../img/rsplayspace-dashboard-profiles.webp" width="1280" height="720" alt="Saved offsets" loading="lazy"><figcaption>Saved offsets</figcaption></figure></div>
+<h2>Why I made it</h2>
 <p>OVR Advanced Settings is a big settings suite, and I only used it to move my playspace. Headsets that recenter themselves, like the Steam Frame, also need an offset that survives that. RSPlayspace does just that one job.</p>
-<p class="muted">Everything else (setup, settings, how it works) is on <a href="https://github.com/rsvr-apps/RSPlayspace">GitHub</a>.</p>
+<p class="buttons"><a class="btn" href="https://github.com/rsvr-apps/RSPlayspace/releases">Download RSPlayspace</a></p>
+<p class="muted small">Setup, every setting and how it works: <a href="https://github.com/rsvr-apps/RSPlayspace#readme">the README on GitHub</a>.</p>
 </main>
-<footer class="wrap">Free and open source (MIT or Apache-2.0). This site has no cookies or trackers. <a href="https://github.com/rsvr-apps">github.com/rsvr-apps</a></footer>
+<footer class="wrap">Free and open source (MIT or Apache-2.0). Windows and SteamVR. This site has no cookies or trackers. <a href="https://github.com/rsvr-apps">github.com/rsvr-apps</a></footer>
 </body>
 </html>
