@@ -1,0 +1,10 @@
+The site's own code (HTML, CSS, tools/) is licensed under either of
+
+  MIT      (LICENSE-MIT)
+  Apache-2.0 (LICENSE-APACHE)
+
+at your option, like the rsvr-apps themselves.
+
+Not covered: the screenshots and logos in img/ are the apps' own (from
+their repositories, same licences). The Inter font in fonts/ is under the
+SIL Open Font License (fonts/OFL-Inter.txt).

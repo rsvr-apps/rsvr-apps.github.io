@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSVR Setup: one installer for RSOverlay, RSPlayspace and RSFaceTracking</title>
+<meta name="description" content="RSVR Setup installs RSOverlay (XSOverlay alternative), RSPlayspace and RSFaceTracking (VRCFaceTracking alternative) in one click: no admin, starts them with SteamVR, removes them cleanly. Free and open source.">
+<link rel="canonical" href="https://rsvr-apps.github.io/rsvr-setup/">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rsvr-apps">
+<meta property="og:title" content="RSVR Setup: one installer for RSOverlay, RSPlayspace and RSFaceTracking">
+<meta property="og:description" content="RSVR Setup installs RSOverlay (XSOverlay alternative), RSPlayspace and RSFaceTracking (VRCFaceTracking alternative) in one click: no admin, starts them with SteamVR, removes them cleanly. Free and open source.">
+<meta property="og:url" content="https://rsvr-apps.github.io/rsvr-setup/">
+<meta property="og:image" content="https://rsvr-apps.github.io/img/rsvr-setup-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="RSVR Setup: One installer for all three apps.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RSVR Setup: one installer for RSOverlay, RSPlayspace and RSFaceTracking">
+<meta name="twitter:description" content="RSVR Setup installs RSOverlay (XSOverlay alternative), RSPlayspace and RSFaceTracking (VRCFaceTracking alternative) in one click: no admin, starts them with SteamVR, removes them cleanly. Free and open source.">
+<meta name="twitter:image" content="https://rsvr-apps.github.io/img/rsvr-setup-preview.png">
+<meta name="twitter:image:alt" content="RSVR Setup: One installer for all three apps.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RSVR Setup","url":"https://rsvr-apps.github.io/rsvr-setup/","description":"RSVR Setup installs RSOverlay (XSOverlay alternative), RSPlayspace and RSFaceTracking (VRCFaceTracking alternative) in one click: no admin, starts them with SteamVR, removes them cleanly. Free and open source.","operatingSystem":"Windows","applicationCategory":"UtilitiesApplication","softwareVersion":"0.1.0-beta.1","downloadUrl":"https://github.com/rsvr-apps/RSVR-Setup/releases","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":["https://spdx.org/licenses/MIT.html","https://spdx.org/licenses/Apache-2.0.html"],"isAccessibleForFree":true,"image":"https://rsvr-apps.github.io/img/rsvr-setup-preview.png","sameAs":"https://github.com/rsvr-apps/RSVR-Setup","codeRepository":"https://github.com/rsvr-apps/RSVR-Setup","programmingLanguage":"Rust","author":{"@type":"Organization","name":"rsvr-apps","url":"https://rsvr-apps.github.io/"},"screenshot":["https://rsvr-apps.github.io/img/rsvr-setup-setup-main.webp","https://rsvr-apps.github.io/img/rsvr-setup-setup-fresh.webp","https://rsvr-apps.github.io/img/rsvr-setup-setup-installing.webp","https://rsvr-apps.github.io/img/rsvr-setup-setup-steamvr-running.webp","https://rsvr-apps.github.io/img/rsvr-setup-setup-remove.webp"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I install RSOverlay, RSPlayspace and RSFaceTracking?","acceptedAnswer":{"@type":"Answer","text":"Download RSVR Setup from the releases page, run it, tick the apps you want and press Install. It downloads each app's latest release from GitHub, checks it against its SHA-256 and installs it for your user. Then start SteamVR and the apps start with it."}},{"@type":"Question","name":"Does it need administrator rights?","acceptedAnswer":{"@type":"Answer","text":"No. RSVR Setup installs for your user only, into %LOCALAPPDATA%\\Programs\\rsvr-apps, and the apps never ask for administrator rights."}},{"@type":"Question","name":"Why does Windows SmartScreen warn me?","acceptedAnswer":{"@type":"Answer","text":"RSVR Setup is a new, unsigned program, so SmartScreen may warn. Choose More info, then Run anyway. You can verify the download against the .sha256 file on the release page."}},{"@type":"Question","name":"How do I uninstall the apps?","acceptedAnswer":{"@type":"Answer","text":"Run RSVR Setup and press Remove..., or use Windows' Apps & features, where each app has an entry (publisher rsvr-apps). Removal deletes the files, the shortcut, the Apps & features entry and the SteamVR entries, and keeps the app's own settings unless you tick Also remove its settings. Close the app first if it is running."}},{"@type":"Question","name":"Do I have to use RSVR Setup?","acceptedAnswer":{"@type":"Answer","text":"No. Each app can also be downloaded as a zip from its own releases page. RSVR Setup is the easiest way to install all three and register them with SteamVR."}},{"@type":"Question","name":"Does RSVR Setup run in the background?","acceptedAnswer":{"@type":"Answer","text":"No. The apps update themselves afterwards. RSVR Setup only checks for a newer version of itself when it opens."}},{"@type":"Question","name":"Is it free, and what does it send?","acceptedAnswer":{"@type":"Answer","text":"It is free and open source (MIT or Apache-2.0). It sends only anonymous requests to GitHub for release lists and the files you choose to download, with nothing about you or your PC. A log stays on your PC."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../"><img src="../img/rsvr-apps-logo.png" width="32" height="32" alt="">rsvr-apps</a>
+<nav class="main" aria-label="Main"><a href="../">Home</a><a href="../rsoverlay/">RSOverlay</a><a href="../rsplayspace/">RSPlayspace</a><a href="../rsfacetracking/">RSFaceTracking</a><a href="../rsvr-setup/" aria-current="page">RSVR Setup</a><a href="https://github.com/rsvr-apps">GitHub</a></nav>
+</div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="../">rsvr-apps</a> / RSVR Setup</nav>
+<main id="main">
+<section class="hero"><div class="wrap">
+<img class="applogo" src="../img/rsvr-setup-logo.png" width="96" height="96" alt="RSVR Setup logo">
+<h1>RSVR Setup: install all three apps in one click</h1>
+<p class="lead">One small installer for RSOverlay, RSPlayspace and RSFaceTracking. Tick the apps, press Install. No administrator, and they start with SteamVR.</p>
+<div class="cta"><a class="btn big" href="https://github.com/rsvr-apps/RSVR-Setup/releases">Download RSVR Setup</a></div>
+<p class="note">Version 0.1.0-beta.1 (beta) for Windows. Free, open source (MIT or Apache-2.0), no telemetry. Beta.</p>
+</div></section>
+<div class="wrap">
+<figure class="shot"><img src="../img/rsvr-setup-setup-main.webp" width="1280" height="1247" alt="RSVR Setup main window: RSOverlay, RSPlayspace and RSFaceTracking with an update waiting"><figcaption>The three apps, with one update waiting.</figcaption></figure><h2 id="features">Features</h2>
+<ul class="feat"><li>Lists the three apps with the installed and the latest version. Tick some, press <strong>Install</strong> (or <strong>Update</strong>); <strong>Remove...</strong> takes them off again.</li><li>Installs for your user only, with no administrator, to <code>%LOCALAPPDATA%\Programs\rsvr-apps\</code>, with Start menu shortcuts and an Apps &amp; features entry per app (Uninstall works).</li><li>Registers each app with SteamVR so it starts with SteamVR, without starting SteamVR. If SteamVR is running, it waits: close SteamVR and press <strong>Register with SteamVR</strong>. Existing entries are kept and the file is backed up.</li><li>Remove closes nothing: if the app is running it asks you to close it. It leaves the app's own settings unless you tick <em>Also remove its settings</em>.</li><li>Notices a copy installed somewhere else (an unzipped release) and leaves it alone unless you tick the app anyway.</li><li><strong>Include test builds</strong> (on while the apps are in beta) also offers pre-releases.</li><li>Does not run in the background. It checks for a newer RSVR Setup when it opens and offers it in a banner.</li></ul><h3>What goes online</h3><p>Anonymous HTTPS requests to GitHub with a generic user agent and nothing about you or your PC: the release lists of the four rsvr-apps repositories, and the downloads you choose. Each download is checked against its SHA-256 file before anything is unpacked, downloads from any other owner or repository are refused, and zip entries that would leave the install folder are rejected.</p>
+<h2 id="screenshots">More screenshots</h2><div class="shots"><figure class="shot"><img src="../img/rsvr-setup-setup-fresh.webp" width="1280" height="1247" alt="RSVR Setup on a fresh PC with all three apps ticked" loading="lazy" decoding="async"><figcaption>A fresh PC: all three ticked.</figcaption></figure><figure class="shot"><img src="../img/rsvr-setup-setup-installing.webp" width="1280" height="1247" alt="RSVR Setup installing: download, check, unpack, register" loading="lazy" decoding="async"><figcaption>Installing: download, check, unpack, register.</figcaption></figure><figure class="shot"><img src="../img/rsvr-setup-setup-steamvr-running.webp" width="1280" height="1641" alt="RSVR Setup while SteamVR is running: registration waits until it is closed" loading="lazy" decoding="async"><figcaption>SteamVR running: registration waits until it is closed.</figcaption></figure><figure class="shot"><img src="../img/rsvr-setup-setup-remove.webp" width="1280" height="1247" alt="RSVR Setup remove dialog: settings are kept unless you tick the box" loading="lazy" decoding="async"><figcaption>Remove: settings kept unless you tick it.</figcaption></figure></div>
+<h2 id="install">Install</h2>
+<ol><li>Open the <a href="https://github.com/rsvr-apps/RSVR-Setup/releases">RSVR Setup releases</a> and download <code>RSVR-Setup-&lt;version&gt;-windows-x64.exe</code> from the newest one.</li><li>Run it (no administrator needed). Windows SmartScreen may warn about a new, unsigned program: choose <em>More info › Run anyway</em>.</li><li>Tick the apps you want and press <strong>Install</strong>.</li><li>Start SteamVR: the apps start with it, and keep themselves up to date from then on.</li></ol><p>You can verify the download by comparing the <code>.sha256</code> file on the release page with <code>certutil -hashfile &lt;file&gt; SHA256</code>.</p>
+<section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>
+<details><summary><h3 style="margin:0;font-size:1rem">How do I install RSOverlay, RSPlayspace and RSFaceTracking?</h3></summary><p>Download RSVR Setup from the releases page, run it, tick the apps you want and press Install. It downloads each app&#x27;s latest release from GitHub, checks it against its SHA-256 and installs it for your user. Then start SteamVR and the apps start with it.</p></details>
+<details><summary><h3 style="margin:0;font-size:1rem">Does it need administrator rights?</h3></summary><p>No. RSVR Setup installs for your user only, into %LOCALAPPDATA%\Programs\rsvr-apps, and the apps never ask for administrator rights.</p></details>
+<details><summary><h3 style="margin:0;font-size:1rem">Why does Windows SmartScreen warn me?</h3></summary><p>RSVR Setup is a new, unsigned program, so SmartScreen may warn. Choose More info, then Run anyway. You can verify the download against the .sha256 file on the release page.</p></details>
+<details><summary><h3 style="margin:0;font-size:1rem">How do I uninstall the apps?</h3></summary><p>Run RSVR Setup and press Remove..., or use Windows&#x27; Apps &amp; features, where each app has an entry (publisher rsvr-apps). Removal deletes the files, the shortcut, the Apps &amp; features entry and the SteamVR entries, and keeps the app&#x27;s own settings unless you tick Also remove its settings. Close the app first if it is running.</p></details>
+<details><summary><h3 style="margin:0;font-size:1rem">Do I have to use RSVR Setup?</h3></summary><p>No. Each app can also be downloaded as a zip from its own releases page. RSVR Setup is the easiest way to install all three and register them with SteamVR.</p></details>
+<details><summary><h3 style="margin:0;font-size:1rem">Does RSVR Setup run in the background?</h3></summary><p>No. The apps update themselves afterwards. RSVR Setup only checks for a newer version of itself when it opens.</p></details>
+<details><summary><h3 style="margin:0;font-size:1rem">Is it free, and what does it send?</h3></summary><p>It is free and open source (MIT or Apache-2.0). It sends only anonymous requests to GitHub for release lists and the files you choose to download, with nothing about you or your PC. A log stays on your PC.</p></details>
+</section><h2>Also from rsvr-apps</h2><p><a href="../rsoverlay/">RSOverlay</a> (Your desktop, windows and widgets in VR); <a href="../rsplayspace/">RSPlayspace</a> (Move, turn and level your SteamVR playspace); <a href="../rsfacetracking/">RSFaceTracking</a> (Eye and face tracking for VRChat).</p>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<span>rsvr-apps: free, open source, no telemetry. This site sets no cookies and loads no third-party scripts or fonts.</span>
+<a href="https://github.com/rsvr-apps">GitHub</a>
+<a href="https://github.com/rsvr-apps/RSVR-Setup/releases">Downloads</a>
+<a href="../sitemap.xml">Sitemap</a>
+<span>Code: MIT or Apache-2.0. Inter font: <a href="../fonts/OFL-Inter.txt">SIL OFL</a>.</span>
+</div></footer>
+</body>
+</html>

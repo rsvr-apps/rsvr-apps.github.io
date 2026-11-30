@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rsvr-apps: free SteamVR overlay, playspace and face tracking apps</title>
+<meta name="description" content="Free, open-source VR apps for SteamVR, written in Rust: RSOverlay (XSOverlay alternative), RSPlayspace (OpenVR Advanced Settings alternative) and RSFaceTracking (VRCFaceTracking alternative). No telemetry.">
+<link rel="canonical" href="https://rsvr-apps.github.io/">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rsvr-apps">
+<meta property="og:title" content="rsvr-apps: free SteamVR overlay, playspace and face tracking apps">
+<meta property="og:description" content="Free, open-source VR apps for SteamVR, written in Rust: RSOverlay (XSOverlay alternative), RSPlayspace (OpenVR Advanced Settings alternative) and RSFaceTracking (VRCFaceTracking alternative). No telemetry.">
+<meta property="og:url" content="https://rsvr-apps.github.io/">
+<meta property="og:image" content="https://rsvr-apps.github.io/img/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="rsvr-apps: small, fast VR apps for SteamVR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="rsvr-apps: free SteamVR overlay, playspace and face tracking apps">
+<meta name="twitter:description" content="Free, open-source VR apps for SteamVR, written in Rust: RSOverlay (XSOverlay alternative), RSPlayspace (OpenVR Advanced Settings alternative) and RSFaceTracking (VRCFaceTracking alternative). No telemetry.">
+<meta name="twitter:image" content="https://rsvr-apps.github.io/img/og-image.png">
+<meta name="twitter:image:alt" content="rsvr-apps: small, fast VR apps for SteamVR">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://rsvr-apps.github.io/#org","name":"rsvr-apps","url":"https://rsvr-apps.github.io/","logo":"https://rsvr-apps.github.io/img/rsvr-apps-logo.png","sameAs":["https://github.com/rsvr-apps"]},{"@type":"WebSite","@id":"https://rsvr-apps.github.io/#site","name":"rsvr-apps","url":"https://rsvr-apps.github.io/","publisher":{"@id":"https://rsvr-apps.github.io/#org"},"inLanguage":"en"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is rsvr-apps?","acceptedAnswer":{"@type":"Answer","text":"A small family of free, open-source VR apps for SteamVR on Windows, written in Rust: RSOverlay (desktop and window overlays, an XSOverlay alternative), RSPlayspace (move, turn and level your playspace, an OpenVR Advanced Settings alternative) and RSFaceTracking (eye and face tracking for VRChat, a VRCFaceTracking alternative), plus RSVR Setup, one installer for all three."}},{"@type":"Question","name":"Are they really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All four are free and open source, under either the MIT or the Apache-2.0 licence, at your option. The source is on GitHub under rsvr-apps."}},{"@type":"Question","name":"Do they collect any data?","acceptedAnswer":{"@type":"Answer","text":"No telemetry. The apps only go online to check GitHub for a newer version and to download it, with checksum verification. Each app's page lists exactly what goes online."}},{"@type":"Question","name":"Are they finished?","acceptedAnswer":{"@type":"Answer","text":"They are in beta. Test builds are published on GitHub and Steam releases are planned for RSOverlay, RSPlayspace and RSFaceTracking. Every release is currently marked as a pre-release, and the pages say honestly which headsets have been tested on real hardware."}},{"@type":"Question","name":"Do the apps update themselves?","acceptedAnswer":{"@type":"Answer","text":"Yes. A new version is downloaded in the background, checked against its SHA-256 and used the next time the app starts. Apps never restart under you, and you can turn automatic installs off."}},{"@type":"Question","name":"Is there a free XSOverlay alternative?","acceptedAnswer":{"@type":"Answer","text":"Yes: RSOverlay. It is a free, open-source SteamVR overlay that can import your XSOverlay settings and controller bindings. It is an independent project and not affiliated with XSOverlay."}},{"@type":"Question","name":"Is there a VRCFaceTracking alternative for the Steam Frame, Quest Pro, Pico, Vive or PS VR2?","acceptedAnswer":{"@type":"Answer","text":"RSFaceTracking lists support for all of these, plus Bigscreen Beyond 2e, Pimax Crystal, Varjo and EyeTrackVR, and iPhone, Android or webcam sources for trying it without a headset. Only the Steam Frame has been tested on real hardware so far."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="./"><img src="img/rsvr-apps-logo.png" width="32" height="32" alt="">rsvr-apps</a>
+<nav class="main" aria-label="Main"><a href="./" aria-current="page">Home</a><a href="rsoverlay/">RSOverlay</a><a href="rsplayspace/">RSPlayspace</a><a href="rsfacetracking/">RSFaceTracking</a><a href="rsvr-setup/">RSVR Setup</a><a href="https://github.com/rsvr-apps">GitHub</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<img class="applogo" src="img/rsvr-apps-logo.png" width="96" height="96" alt="rsvr-apps logo">
+<h1>Small, fast VR apps for SteamVR</h1>
+<p class="lead">Free, open source, written in Rust, no telemetry, and they update themselves. A SteamVR overlay, a playspace mover and VRChat face tracking, with one installer for all three.</p>
+<div class="cta"><a class="btn big" href="https://github.com/rsvr-apps/RSVR-Setup/releases">Download RSVR Setup</a><a class="btn ghost" href="rsvr-setup/">How it works</a></div>
+<p class="note">Windows. Run it, tick the apps you want, press Install. Currently in beta (RSVR Setup 0.1.0-beta.1), so releases are marked as pre-releases on GitHub.</p>
+</div></section>
+<div class="wrap">
+<h2 id="apps">The apps</h2>
+<div class="grid">
+<article class="card"><img class="logo" src="img/rsoverlay-logo.png" width="64" height="64" alt="RSOverlay logo"><h3><a href="rsoverlay/" style="color:inherit;text-decoration:none">RSOverlay</a></h3><p>Your desktop, windows and widgets in VR, with a wrist toolbar, a VR keyboard and voice typing. Imports your XSOverlay settings and binds.</p><a class="more" href="rsoverlay/">See RSOverlay &rarr;</a></article>
+<article class="card"><img class="logo" src="img/rsplayspace-logo.png" width="64" height="64" alt="RSPlayspace logo"><h3><a href="rsplayspace/" style="color:inherit;text-decoration:none">RSPlayspace</a></h3><p>Move, turn and level your playspace. An OpenVR Advanced Settings alternative.</p><a class="more" href="rsplayspace/">See RSPlayspace &rarr;</a></article>
+<article class="card"><img class="logo" src="img/rsfacetracking-logo.png" width="64" height="64" alt="RSFaceTracking logo"><h3><a href="rsfacetracking/" style="color:inherit;text-decoration:none">RSFaceTracking</a></h3><p>Eye and face tracking for VRChat on most headsets, or a phone or webcam on desktop. A VRCFaceTracking alternative.</p><a class="more" href="rsfacetracking/">See RSFaceTracking &rarr;</a></article>
+<article class="card"><img class="logo" src="img/rsvr-setup-logo.png" width="64" height="64" alt="RSVR Setup logo"><h3><a href="rsvr-setup/" style="color:inherit;text-decoration:none">RSVR Setup</a></h3><p>One installer for all three: no admin, starts them with SteamVR, removes them cleanly.</p><a class="more" href="rsvr-setup/">See RSVR Setup &rarr;</a></article>
+</div>
+<h2>Looking for an alternative?</h2>
+<ul class="feat"><li>A free <a href="rsoverlay/">XSOverlay alternative</a> that imports your XSOverlay settings: RSOverlay.</li><li>An <a href="rsplayspace/">OVR Advanced Settings alternative</a> for moving your playspace: RSPlayspace.</li><li>A <a href="rsfacetracking/">VRCFaceTracking alternative</a> for Steam Frame, Quest Pro, Pico, Vive, PS VR2 and more, or an iPhone or webcam without a headset: RSFaceTracking.</li></ul>
+<section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>
+<details><summary><h3 style="margin:0;font-size:1rem">What is rsvr-apps?</h3></summary><p>A small family of free, open-source VR apps for SteamVR on Windows, written in Rust: RSOverlay (desktop and window overlays, an XSOverlay alternative), RSPlayspace (move, turn and level your playspace, an OpenVR Advanced Settings alternative) and RSFaceTracking (eye and face tracking for VRChat, a VRCFaceTracking alternative), plus RSVR Setup, one installer for all three.</p></details>
+<details><summary><h3 style="margin:0;font-size:1rem">Are they really free?</h3></summary><p>Yes. All four are free and open source, under either the MIT or the Apache-2.0 licence, at your option. The source is on GitHub under rsvr-apps.</p></details>
+<details><summary><h3 style="margin:0;font-size:1rem">Do they collect any data?</h3></summary><p>No telemetry. The apps only go online to check GitHub for a newer version and to download it, with checksum verification. Each app&#x27;s page lists exactly what goes online.</p></details>
+<details><summary><h3 style="margin:0;font-size:1rem">Are they finished?</h3></summary><p>They are in beta. Test builds are published on GitHub and Steam releases are planned for RSOverlay, RSPlayspace and RSFaceTracking. Every release is currently marked as a pre-release, and the pages say honestly which headsets have been tested on real hardware.</p></details>
+<details><summary><h3 style="margin:0;font-size:1rem">Do the apps update themselves?</h3></summary><p>Yes. A new version is downloaded in the background, checked against its SHA-256 and used the next time the app starts. Apps never restart under you, and you can turn automatic installs off.</p></details>
+<details><summary><h3 style="margin:0;font-size:1rem">Is there a free XSOverlay alternative?</h3></summary><p>Yes: RSOverlay. It is a free, open-source SteamVR overlay that can import your XSOverlay settings and controller bindings. It is an independent project and not affiliated with XSOverlay.</p></details>
+<details><summary><h3 style="margin:0;font-size:1rem">Is there a VRCFaceTracking alternative for the Steam Frame, Quest Pro, Pico, Vive or PS VR2?</h3></summary><p>RSFaceTracking lists support for all of these, plus Bigscreen Beyond 2e, Pimax Crystal, Varjo and EyeTrackVR, and iPhone, Android or webcam sources for trying it without a headset. Only the Steam Frame has been tested on real hardware so far.</p></details>
+</section></div>
+</main>
+<footer class="site"><div class="wrap">
+<span>rsvr-apps: free, open source, no telemetry. This site sets no cookies and loads no third-party scripts or fonts.</span>
+<a href="https://github.com/rsvr-apps">GitHub</a>
+<a href="https://github.com/rsvr-apps/RSVR-Setup/releases">Downloads</a>
+<a href="sitemap.xml">Sitemap</a>
+<span>Code: MIT or Apache-2.0. Inter font: <a href="fonts/OFL-Inter.txt">SIL OFL</a>.</span>
+</div></footer>
+</body>
+</html>
