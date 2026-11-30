@@ -55,7 +55,11 @@ def logo(slug, size):
 def app_preview(slug, name, pitch, tag, shot, crop_top=False):
     im, d = base()
     im.paste(logo(slug, 120), (72 * S, 72 * S), logo(slug, 120))
-    d.text((72 * S, 230 * S), name, font=font("m", 76), fill=TEXT)
+    # Shrink long names (RSFaceTracking) so they stop before the screenshot.
+    size = 76
+    while size > 40 and d.textlength(name, font=font("m", size)) > 500 * S:
+        size -= 2
+    d.text((72 * S, (230 + (76 - size) * 0.6) * S), name, font=font("m", size), fill=TEXT)
     y = 330 * S
     for line in wrap(d, pitch, font("r", 34), 470):
         d.text((72 * S, y), line, font=font("r", 34), fill=MUTED); y += 48 * S
