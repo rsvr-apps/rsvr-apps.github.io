@@ -125,7 +125,7 @@ APPS = [
                 "Avatars made for VRCFaceTracking work unchanged",
                 "Avatars with VRChat's own face tracking work too",
                 "Avatars with neither still get eye tracking",
-                "Smoothing so your eyes move like real eyes, not jittery",
+                "Smoothing for eyes and face, so they move like real ones, not jittery",
             ]),
             ("No headset tracking?", [
                 "Try it on a desktop avatar with an iPhone, an Android phone or a webcam",
