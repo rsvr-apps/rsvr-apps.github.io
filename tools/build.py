@@ -59,7 +59,7 @@ APPS = [
             ("rsoverlay-vr-wrist-compact.webp", "The wrist toolbar"),
             ("rsoverlay-vr-dashboard.webp", "The dashboard: music, PC performance and batteries"),
         ],
-        "why": "XSOverlay is paid and closed source, and built on a game engine that takes RAM and CPU your game could use. RSOverlay is one small native program, free and open.",
+        "why": "XSOverlay is paid and closed source. I wanted an overlay anyone can use for free, read and fix, and that shows its own CPU, RAM and GPU use, so you can check it isn't slowing your game.",
     },
     {
         "slug": "rsplayspace",
