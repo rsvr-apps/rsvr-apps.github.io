@@ -22,6 +22,7 @@ APPS = [
         "version": "0.2.0-beta.12",
         "line": "Your desktop and windows in VR, with a wrist toolbar, a keyboard and voice typing.",
         "replaces": "XSOverlay",
+        "replaces_paid": True,
         "title": "RSOverlay: a free XSOverlay alternative for SteamVR",
         "description": "RSOverlay puts your desktop and windows in VR, with a wrist toolbar, a VR keyboard and voice typing. A free, open-source XSOverlay alternative that imports your XSOverlay settings.",
         "shot": ("rsoverlay-vr-work.webp", "RSOverlay in VR: windows around you, the wrist toolbar and the keyboard"),
@@ -68,8 +69,8 @@ APPS = [
         "version": "0.1.0-beta.5",
         "line": "Move, turn and level your SteamVR playspace.",
         "replaces": "OVR Advanced Settings",
-        "title": "RSPlayspace: a free OVR Advanced Settings alternative for moving your playspace",
-        "description": "RSPlayspace moves, turns and levels your SteamVR playspace: grab the world, turn, fix the floor, auto-turn at walls. A free, open-source OpenVR Advanced Settings alternative.",
+        "title": "RSPlayspace: an OVR Advanced Settings alternative for moving your playspace",
+        "description": "RSPlayspace moves, turns and levels your SteamVR playspace: grab the world, turn, fix the floor, auto-turn at walls. Free and open source: an alternative to OpenVR Advanced Settings.",
         "shot": ("rsplayspace-dashboard-move.webp", "RSPlayspace's Move page in the SteamVR dashboard"),
         "teaser": ["Grab the world and pull yourself around", "Snap, smooth and auto-turn", "Fix your floor height"],
         "sections": [
@@ -109,8 +110,8 @@ APPS = [
         "version": "0.1.0-beta.3",
         "line": "Eye and face tracking for your VRChat avatar.",
         "replaces": "VRCFaceTracking",
-        "title": "RSFaceTracking: a free VRCFaceTracking alternative for VRChat",
-        "description": "RSFaceTracking sends eye and face tracking to VRChat from the Steam Frame, Quest Pro, Pico, Vive, PS VR2, Pimax, Varjo and more, or an iPhone or webcam. A free, open-source VRCFaceTracking alternative.",
+        "title": "RSFaceTracking: a VRCFaceTracking alternative for VRChat",
+        "description": "RSFaceTracking sends eye and face tracking to VRChat from the Steam Frame, Quest Pro, Pico, Vive, PS VR2, Pimax, Varjo and more, or an iPhone or webcam. Free and open source: an alternative to VRCFaceTracking.",
         "shot": ("rsfacetracking-dashboard-status.webp", "RSFaceTracking showing your eyes and face live"),
         "teaser": ["Every popular headset built in", "Works with VRCFaceTracking avatars", "Live preview of your eyes and face"],
         "sections": [
@@ -194,6 +195,13 @@ HOME = {
 }
 
 
+def alt_label(a, bold=False):
+    """'Free alternative to X' only where X is paid (XSOverlay); the others
+    (OVR Advanced Settings, VRCFaceTracking) are free too."""
+    name = f"**{a['replaces']}**" if bold else e(a["replaces"])
+    return ("Free alternative to " if a.get("replaces_paid") else "Alternative to ") + name
+
+
 def e(s):
     return html.escape(s, quote=True)
 
@@ -265,7 +273,7 @@ def img(src, alt, cls, tall=False):
 
 def app_page(a):
     shot, alt = a["shot"]
-    replaces = f'<p class="alt">Free alternative to {e(a["replaces"])}</p>' if a["replaces"] else ""
+    replaces = f'<p class="alt">{alt_label(a)}</p>' if a["replaces"] else ""
     secs = "".join(
         f'<section class="feat"><h3>{e(h)}</h3><ul>{"".join(f"<li>{e(p)}</li>" for p in pts)}</ul></section>'
         for h, pts in a["sections"]
@@ -301,7 +309,7 @@ def app_page(a):
 
 def home_page():
     cards = "".join(
-        f"""<a class="card" href="{a['slug']}/"><img class="thumb{' tall' if a.get('tall') else ''}" src="img/{a['shot'][0]}" width="1280" height="{1247 if a.get('tall') else 720}" alt="" loading="lazy"><div class="body"><div class="title"><img src="img/{a['slug']}-logo.png" width="36" height="36" alt=""><b>{e(a['name'])}</b></div><p>{e(a['line'])}</p><ul>{''.join(f'<li>{e(t)}</li>' for t in a['teaser'])}</ul>{f'<p class="alt">Free alternative to {e(a["replaces"])}</p>' if a['replaces'] else ''}</div></a>"""
+        f"""<a class="card" href="{a['slug']}/"><img class="thumb{' tall' if a.get('tall') else ''}" src="img/{a['shot'][0]}" width="1280" height="{1247 if a.get('tall') else 720}" alt="" loading="lazy"><div class="body"><div class="title"><img src="img/{a['slug']}-logo.png" width="36" height="36" alt=""><b>{e(a['name'])}</b></div><p>{e(a['line'])}</p><ul>{''.join(f'<li>{e(t)}</li>' for t in a['teaser'])}</ul>{f'<p class="alt">{alt_label(a)}</p>' if a['replaces'] else ''}</div></a>"""
         for a in APPS
     )
     promises = "".join(f"<div><b>{e(t)}</b><span>{e(d)}</span></div>" for t, d in HOME["promises"])
@@ -352,7 +360,8 @@ def repo_img(a, site_name):
 
 def readme_intro(a):
     rel = f"{GH}/{a['repo']}/releases"
-    tags = ([f"Free alternative to **{a['replaces']}**"] if a["replaces"] else ["Free"]) + ["Windows", "SteamVR", "MIT OR Apache-2.0"]
+    tags = ([alt_label(a, bold=True)] if a["replaces"] else [])
+    tags += ([] if a.get("replaces_paid") else ["Free"]) + ["Windows", "SteamVR", "MIT OR Apache-2.0"]
     links = f"**[Download]({rel})** · [Website]({SITE}/{a['slug']}/)"
     if a["slug"] != "rsvr-setup":
         links += f" · or install with [RSVR Setup]({GH}/RSVR-Setup/releases)"
