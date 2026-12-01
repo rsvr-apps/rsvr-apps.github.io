@@ -192,7 +192,7 @@ HOME = {
 
 NEEDS = {
     "rsoverlay": "Windows, SteamVR",
-    "rsplayspace": "Windows, SteamVR",
+    "rsplayspace": "Windows, or Linux x86_64 (new, untested: testers wanted); SteamVR",
     "rsfacetracking": "Windows, VRChat with OSC on; SteamVR for the dashboard tab",
     "rsvr-setup": "Windows",
 }
