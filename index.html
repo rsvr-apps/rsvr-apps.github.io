@@ -6,8 +6,7 @@
 <title>rsvr-apps: free, open-source SteamVR apps</title>
 <meta name="description" content="Free, open-source SteamVR apps: alternatives to XSOverlay, OVR Advanced Settings and VRCFaceTracking, written in Rust.">
 <link rel="canonical" href="https://rsvr-apps.github.io/">
-<meta name="theme-color" content="#0b0b0d">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,17 +21,52 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "rsvr-apps", "url": "https://rsvr-apps.github.io/", "logo": "https://rsvr-apps.github.io/img/rsvr-apps-logo.png", "sameAs": ["https://github.com/rsvr-apps"]}</script>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="./"><img src="img/rsvr-apps-logo.png" width="28" height="28" alt="">rsvr-apps</a><nav><a href="rsoverlay/">RSOverlay</a><a href="rsplayspace/">RSPlayspace</a><a href="rsfacetracking/">RSFaceTracking</a><a href="https://github.com/rsvr-apps">GitHub</a></nav></header>
+<header class="wrap top"><a class="brand" href="./"><img src="img/rsvr-apps-logo.png" width="22" height="22" alt="">rsvr-apps</a><nav><a href="rsoverlay/">RSOverlay</a><a href="rsplayspace/">RSPlayspace</a><a href="rsfacetracking/">RSFaceTracking</a><a href="rsvr-setup/">RSVR Setup</a><a href="https://github.com/rsvr-apps">GitHub</a></nav></header>
 <main class="wrap">
 <h1>rsvr-apps</h1>
-<p class="line">Free, open-source apps for SteamVR: an overlay, a playspace mover and face tracking.</p>
-<p class="buttons"><a class="btn" href="https://github.com/rsvr-apps/RSVR-Setup/releases">Download RSVR Setup</a></p>
-<p class="muted small">One installer: pick the apps you want and press Install. Or download each app on its own page.</p>
-<div class="promises"><div><b>Free</b><span>No price, no ads, no account.</span></div><div><b>Light</b><span>Small native programs that leave your PC for the game.</span></div><div><b>Private</b><span>No telemetry. The only thing that goes online is the update check.</span></div><div><b>Plug and play</b><span>They start with SteamVR and update themselves.</span></div></div>
-<div class="cards"><a class="card" href="rsoverlay/"><img class="thumb" src="img/rsoverlay-vr-work.webp" width="1280" height="720" alt="" loading="lazy"><div class="body"><div class="title"><img src="img/rsoverlay-logo.png" width="36" height="36" alt=""><b>RSOverlay</b></div><p>Your desktop and windows in VR, with a wrist toolbar, a keyboard and voice typing.</p><ul><li>Any monitor or window in VR</li><li>Clock, music and batteries on your wrist</li><li>Keyboard with voice typing</li></ul><p class="alt">Free alternative to XSOverlay</p></div></a><a class="card" href="rsplayspace/"><img class="thumb" src="img/rsplayspace-dashboard-move.webp" width="1280" height="720" alt="" loading="lazy"><div class="body"><div class="title"><img src="img/rsplayspace-logo.png" width="36" height="36" alt=""><b>RSPlayspace</b></div><p>Move, turn and level your SteamVR playspace.</p><ul><li>Grab the world and pull yourself around</li><li>Snap, smooth and auto-turn</li><li>Fix your floor height</li></ul><p class="alt">Alternative to OVR Advanced Settings</p></div></a><a class="card" href="rsfacetracking/"><img class="thumb" src="img/rsfacetracking-dashboard-status.webp" width="1280" height="720" alt="" loading="lazy"><div class="body"><div class="title"><img src="img/rsfacetracking-logo.png" width="36" height="36" alt=""><b>RSFaceTracking</b></div><p>Eye and face tracking for your VRChat avatar.</p><ul><li>Every popular headset built in</li><li>Works with VRCFaceTracking avatars</li><li>Live preview of your eyes and face</li></ul><p class="alt">Alternative to VRCFaceTracking</p></div></a><a class="card" href="rsvr-setup/"><img class="thumb tall" src="img/rsvr-setup-setup-fresh.webp" width="1280" height="1247" alt="" loading="lazy"><div class="body"><div class="title"><img src="img/rsvr-setup-logo.png" width="36" height="36" alt=""><b>RSVR Setup</b></div><p>Installs any of the three apps in one go.</p><ul><li>Tick the apps, press Install</li><li>No administrator needed</li><li>They start with SteamVR</li></ul></div></a></div>
-<h2>Why I made these</h2>
-<p>I made these because the tools I used in VR were heavy, closed source, or got in the way. So I rewrote the ones I use, from scratch, in Rust.</p>
+<p class="lede">A small set of SteamVR apps written in Rust: an overlay, a playspace mover and face tracking for VRChat, plus an installer for all three. They&#x27;re free, open source and in beta.</p>
+<p class="actions"><a class="dl" href="https://github.com/rsvr-apps/RSVR-Setup/releases">Download RSVR Setup</a> <span class="meta">v0.1.0-beta.2 · 30 Nov 2026</span></p>
+<table class="apps">
+<thead><tr><th>App</th><th>What it does</th><th>Latest</th></tr></thead>
+<tbody>
+<tr><td class="name"><img src="img/rsoverlay-logo.png" width="24" height="24" alt=""><a href="rsoverlay/">RSOverlay</a></td><td>Your desktop and windows in VR, with a wrist toolbar, a keyboard and voice typing.<br><span class="muted">Free alternative to XSOverlay</span></td><td><span class="meta">v0.2.0-beta.12 · 30 Nov 2026</span></td></tr>
+<tr><td class="name"><img src="img/rsplayspace-logo.png" width="24" height="24" alt=""><a href="rsplayspace/">RSPlayspace</a></td><td>Move, turn and level your SteamVR playspace.<br><span class="muted">Alternative to OVR Advanced Settings</span></td><td><span class="meta">v0.1.0-beta.5 · 30 Nov 2026</span></td></tr>
+<tr><td class="name"><img src="img/rsfacetracking-logo.png" width="24" height="24" alt=""><a href="rsfacetracking/">RSFaceTracking</a></td><td>Eye and face tracking for your VRChat avatar.<br><span class="muted">Alternative to VRCFaceTracking</span></td><td><span class="meta">v0.1.0-beta.3 · 30 Nov 2026</span></td></tr>
+<tr><td class="name"><img src="img/rsvr-setup-logo.png" width="24" height="24" alt=""><a href="rsvr-setup/">RSVR Setup</a></td><td>Installs any of the three apps in one go.</td><td><span class="meta">v0.1.0-beta.2 · 30 Nov 2026</span></td></tr>
+</tbody>
+</table>
+<h2>How to install</h2>
+<ol>
+<li>Download <a href="https://github.com/rsvr-apps/RSVR-Setup/releases">RSVR Setup</a> and run it. It installs for your user only, so no administrator is needed.</li>
+<li>Tick the apps you want and press Install.</li>
+<li>Start SteamVR. The apps start with it from then on and keep themselves up to date.</li>
+</ol>
+<p class="muted">Rather do it by hand? Each app's page links its own download.</p>
+<section class="app" id="rsoverlay">
+<h2><img src="img/rsoverlay-logo.png" width="28" height="28" alt=""><a href="rsoverlay/">RSOverlay</a></h2>
+<p>Your desktop and windows in VR, with a wrist toolbar, a keyboard and voice typing.</p>
+<figure class="shot"><img src="img/rsoverlay-vr-work.webp" width="1280" height="720" alt="RSOverlay in VR: windows around you, the wrist toolbar and the keyboard" loading="lazy"></figure>
+<p class="latest">Latest: <span class="meta">v0.2.0-beta.12 · 30 Nov 2026</span> Fourteenth test build: drag a window&#x27;s edge to resize it, and RSOverlay is a lot lighter on your PC. <a href="https://github.com/rsvr-apps/RSOverlay/releases/tag/v0.2.0-beta.12">Release notes</a></p>
+<p><a href="rsoverlay/">More about RSOverlay</a></p>
+</section>
+<section class="app" id="rsplayspace">
+<h2><img src="img/rsplayspace-logo.png" width="28" height="28" alt=""><a href="rsplayspace/">RSPlayspace</a></h2>
+<p>Move, turn and level your SteamVR playspace.</p>
+<figure class="shot"><img src="img/rsplayspace-dashboard-move.webp" width="1280" height="720" alt="RSPlayspace&#x27;s Move page in the SteamVR dashboard" loading="lazy"></figure>
+<p class="latest">Latest: <span class="meta">v0.1.0-beta.5 · 30 Nov 2026</span> Fifth test build: the SteamVR dashboard stays in reach on the Steam Frame, and RSPlayspace uses a lot less memory. <a href="https://github.com/rsvr-apps/RSPlayspace/releases/tag/v0.1.0-beta.5">Release notes</a></p>
+<p><a href="rsplayspace/">More about RSPlayspace</a></p>
+</section>
+<section class="app" id="rsfacetracking">
+<h2><img src="img/rsfacetracking-logo.png" width="28" height="28" alt=""><a href="rsfacetracking/">RSFaceTracking</a></h2>
+<p>Eye and face tracking for your VRChat avatar.</p>
+<figure class="shot"><img src="img/rsfacetracking-dashboard-status.webp" width="1280" height="720" alt="RSFaceTracking showing your eyes and face live" loading="lazy"></figure>
+<p class="latest">Latest: <span class="meta">v0.1.0-beta.3 · 30 Nov 2026</span> Third test build: RSFaceTracking uses a lot less memory. <a href="https://github.com/rsvr-apps/RSFaceTracking/releases/tag/v0.1.0-beta.3">Release notes</a></p>
+<p><a href="rsfacetracking/">More about RSFaceTracking</a></p>
+</section>
+
+<h2>Why</h2>
+<p>I made these because the tools I used in VR were heavy, closed source, or got in the way. So I rewrote the ones I use, from scratch, in Rust.</p><p>They don&#x27;t collect anything: the only thing that goes online is the update check against GitHub. They start with SteamVR and update themselves.</p>
 </main>
-<footer class="wrap">Free and open source (MIT or Apache-2.0). Windows and SteamVR. This site has no cookies or trackers. <a href="https://github.com/rsvr-apps">github.com/rsvr-apps</a></footer>
+<footer class="wrap">MIT or Apache-2.0 · Windows and SteamVR · no cookies or trackers on this site · source on <a href="https://github.com/rsvr-apps">github.com/rsvr-apps</a></footer>
 </body>
 </html>

@@ -9,6 +9,7 @@ screenshots and a few grouped points; the GitHub repos have the details.
 import html
 import json
 import os
+import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://rsvr-apps.github.io"
@@ -182,16 +183,18 @@ APPS = [
 HOME = {
     "title": "rsvr-apps: free, open-source SteamVR apps",
     "description": "Free, open-source SteamVR apps: alternatives to XSOverlay, OVR Advanced Settings and VRCFaceTracking, written in Rust.",
-    "line": "Free, open-source apps for SteamVR: an overlay, a playspace mover and face tracking.",
-    "promises": [
-        ("Free", "No price, no ads, no account."),
-        ("Light", "Small native programs that leave your PC for the game."),
-        ("Private", "No telemetry. The only thing that goes online is the update check."),
-        ("Plug and play", "They start with SteamVR and update themselves."),
-    ],
+    "intro": "A small set of SteamVR apps written in Rust: an overlay, a playspace mover and face tracking for VRChat, plus an installer for all three. They're free, open source and in beta.",
     "why": [
         "I made these because the tools I used in VR were heavy, closed source, or got in the way. So I rewrote the ones I use, from scratch, in Rust.",
+        "They don't collect anything: the only thing that goes online is the update check against GitHub. They start with SteamVR and update themselves.",
     ],
+}
+
+NEEDS = {
+    "rsoverlay": "Windows, SteamVR",
+    "rsplayspace": "Windows, SteamVR",
+    "rsfacetracking": "Windows, VRChat with OSC on; SteamVR for the dashboard tab",
+    "rsvr-setup": "Windows",
 }
 
 
@@ -206,6 +209,55 @@ def e(s):
     return html.escape(s, quote=True)
 
 
+# ---- release facts from the app repos (checked out next to this one) ----
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def _git(repo, *args):
+    d = os.path.join(os.path.dirname(ROOT), repo)
+    if not os.path.isdir(d):
+        return ""
+    r = subprocess.run(["git", "-C", d, *args], capture_output=True, text=True, encoding="utf-8")
+    return r.stdout if r.returncode == 0 else ""
+
+
+def nice_date(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
+
+
+def releases(a, n=3):
+    """Newest first: (tag, date, first line of its release notes)."""
+    out = []
+    for tag in _git(a["repo"], "tag", "--sort=-creatordate").split():
+        if not tag.startswith("v"):
+            continue
+        date = _git(a["repo"], "log", "-1", "--format=%cs", tag).strip()
+        notes = _git(a["repo"], "show", f"{tag}:docs/releases/{tag}.md")
+        first = next((l.strip() for l in notes.splitlines() if l.strip()), "")
+        out.append((tag, nice_date(date) if date else "", first))
+        if len(out) == n:
+            break
+    return out
+
+
+_REL = {}
+
+
+def latest(a):
+    """Release facts for `a` (cached); also sets a['version'] from the newest tag."""
+    if a["slug"] not in _REL:
+        _REL[a["slug"]] = releases(a)
+    rel = _REL[a["slug"]]
+    if rel:
+        a["version"] = rel[0][0].lstrip("v")
+    return rel
+
+
+def rel_url(a, tag):
+    return f"{GH}/{a['repo']}/releases/tag/{tag}"
+
+
 def head(title, desc, url, image, rel, extra_ld):
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in extra_ld)
     return f"""<!doctype html>
@@ -216,8 +268,7 @@ def head(title, desc, url, image, rel, extra_ld):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0b0b0d">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="{rel}favicon.ico" sizes="any">
 <link rel="icon" href="{rel}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{rel}apple-touch-icon.png">
@@ -232,18 +283,18 @@ def head(title, desc, url, image, rel, extra_ld):
 {ld}
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="{rel or './'}"><img src="{rel}img/rsvr-apps-logo.png" width="28" height="28" alt="">rsvr-apps</a><nav>{nav(rel)}</nav></header>
+<header class="wrap top"><a class="brand" href="{rel or './'}"><img src="{rel}img/rsvr-apps-logo.png" width="22" height="22" alt="">rsvr-apps</a><nav>{nav(rel)}</nav></header>
 <main class="wrap">
 """
 
 
 def nav(rel):
-    links = "".join(f'<a href="{rel}{a["slug"]}/">{e(a["name"])}</a>' for a in APPS[:3])
+    links = "".join(f'<a href="{rel}{a["slug"]}/">{e(a["name"])}</a>' for a in APPS)
     return links + f'<a href="{GH}">GitHub</a>'
 
 
 FOOT = """</main>
-<footer class="wrap">Free and open source (MIT or Apache-2.0). Windows and SteamVR. This site has no cookies or trackers. <a href="https://github.com/rsvr-apps">github.com/rsvr-apps</a></footer>
+<footer class="wrap">MIT or Apache-2.0 · Windows and SteamVR · no cookies or trackers on this site · source on <a href="https://github.com/rsvr-apps">github.com/rsvr-apps</a></footer>
 </body>
 </html>
 """
@@ -266,62 +317,109 @@ def app_ld(a):
     }
 
 
-def img(src, alt, cls, tall=False):
+def shot_html(src, alt, tall=False, caption=None):
     h = 1247 if tall else 720
-    return f'<img class="{cls}" src="{src}" width="1280" height="{h}" alt="{e(alt)}" loading="lazy">'
+    cap = f"<figcaption>{e(caption)}</figcaption>" if caption else ""
+    return f'<figure class="shot{" tall" if tall else ""}"><img src="{src}" width="1280" height="{h}" alt="{e(alt)}" loading="lazy">{cap}</figure>'
+
+
+def meta(tag, date):
+    return f'<span class="meta">{e(tag)}{" · " + e(date) if date else ""}</span>'
 
 
 def app_page(a):
+    rel = latest(a)
     shot, alt = a["shot"]
-    replaces = f'<p class="alt">{alt_label(a)}</p>' if a["replaces"] else ""
+    tall = a.get("tall", False)
     secs = "".join(
-        f'<section class="feat"><h3>{e(h)}</h3><ul>{"".join(f"<li>{e(p)}</li>" for p in pts)}</ul></section>'
-        for h, pts in a["sections"]
+        f'<h3>{e(h)}</h3><ul>{"".join(f"<li>{e(p)}</li>" for p in pts)}</ul>' for h, pts in a["sections"]
     )
-    coming = f'<p class="coming">{e(a["coming"])}</p>' if a.get("coming") else ""
-    note = f'<p class="muted small">{e(a["note"])}</p>' if a.get("note") else ""
-    gallery = "".join(
-        f'<figure>{img("../img/" + s, c, "", a.get("tall", False))}<figcaption>{e(c)}</figcaption></figure>'
-        for s, c in a["gallery"]
-    )
-    tall = " tall" if a.get("tall") else ""
-    body = f"""<div class="hero">
-<img class="logo" src="../img/{a['slug']}-logo.png" width="72" height="72" alt="">
-<div><h1>{e(a['name'])}</h1>{replaces}</div>
-</div>
-<p class="line">{e(a['line'])}</p>
-<p class="buttons"><a class="btn" href="{GH}/{a['repo']}/releases">Download</a><a class="btn ghost" href="{GH}/{a['repo']}">GitHub</a></p>
-<p class="muted small">Free beta {e(a['version'])} · Windows · SteamVR · or get it with <a href="../rsvr-setup/">RSVR Setup</a></p>
-<img class="shot{tall}" src="../img/{shot}" width="1280" height="{1247 if a.get('tall') else 720}" alt="{e(alt)}">
+    coming = f'<p class="note">{e(a["coming"])}</p>' if a.get("coming") else ""
+    note = f'<p class="note">{e(a["note"])}</p>' if a.get("note") else ""
+    gallery = "".join(shot_html("../img/" + s, c, tall, c) for s, c in a["gallery"])
+    facts = [("Version", e(a["version"]))]
+    if rel and rel[0][1]:
+        facts.append(("Released", e(rel[0][1])))
+    facts.append(("Needs", e(NEEDS[a["slug"]])))
+    if a["replaces"]:
+        facts.append(("Replaces", e(a["replaces"]) + (" (paid)" if a.get("replaces_paid") else "")))
+    facts.append(("Licence", "MIT or Apache-2.0"))
+    facts.append(("Source", f'<a href="{GH}/{a["repo"]}">github.com/rsvr-apps/{e(a["repo"])}</a>'))
+    if a["slug"] != "rsvr-setup":
+        facts.append(("Install", 'the download above, or <a href="../rsvr-setup/">RSVR Setup</a>'))
+    dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)
+    recent = "".join(f'<li>{meta(t, d)} {e(f)} <a href="{rel_url(a, t)}">Notes</a></li>' for t, d, f in rel)
+    recent_html = f'<h2>Recent releases</h2>\n<ul class="rel">{recent}</ul>' if recent else ""
+    body = f"""<p class="crumb"><a href="../">rsvr-apps</a> / {e(a['name'])}</p>
+<h1><img src="../img/{a['slug']}-logo.png" width="44" height="44" alt="">{e(a['name'])}</h1>
+<p class="lede">{e(a['line'])}</p>
+<p class="actions"><a class="dl" href="{GH}/{a['repo']}/releases">Download {e(a['name'])}</a> <a href="{GH}/{a['repo']}">Source on GitHub</a></p>
+<dl class="facts">{dl}</dl>
+{shot_html("../img/" + shot, alt, tall)}
 <h2>What it does</h2>
-<div class="feats">{secs}</div>
+{secs}
 {coming}{note}
 <h2>Screenshots</h2>
-<div class="gallery{tall}">{gallery}</div>
+<div class="gallery">{gallery}</div>
+{recent_html}
 <h2>Why I made it</h2>
 <p>{e(a['why'])}</p>
-<p class="buttons"><a class="btn" href="{GH}/{a['repo']}/releases">Download {e(a['name'])}</a></p>
-<p class="muted small">Setup, every setting and how it works: <a href="{GH}/{a['repo']}#readme">the README on GitHub</a>.</p>
+<p class="muted">Setup, every setting and how it works are in <a href="{GH}/{a['repo']}#readme">the README</a>.</p>
 """
-    page = body.replace(" · or get it with <a href=\"../rsvr-setup/\">RSVR Setup</a>", "") if a["slug"] == "rsvr-setup" else body
-    return head(a["title"], a["description"], f"{SITE}/{a['slug']}/", f"{a['slug']}-preview.png", "../", [app_ld(a)]) + page + FOOT
+    return head(a["title"], a["description"], f"{SITE}/{a['slug']}/", f"{a['slug']}-preview.png", "../", [app_ld(a)]) + body + FOOT
 
 
 def home_page():
-    cards = "".join(
-        f"""<a class="card" href="{a['slug']}/"><img class="thumb{' tall' if a.get('tall') else ''}" src="img/{a['shot'][0]}" width="1280" height="{1247 if a.get('tall') else 720}" alt="" loading="lazy"><div class="body"><div class="title"><img src="img/{a['slug']}-logo.png" width="36" height="36" alt=""><b>{e(a['name'])}</b></div><p>{e(a['line'])}</p><ul>{''.join(f'<li>{e(t)}</li>' for t in a['teaser'])}</ul>{f'<p class="alt">{alt_label(a)}</p>' if a['replaces'] else ''}</div></a>"""
-        for a in APPS
-    )
-    promises = "".join(f"<div><b>{e(t)}</b><span>{e(d)}</span></div>" for t, d in HOME["promises"])
+    for a in APPS:
+        latest(a)
+    setup = next(a for a in APPS if a["slug"] == "rsvr-setup")
+    srel = latest(setup)
+    rows = ""
+    for a in APPS:
+        rel = latest(a)
+        alt = f'<br><span class="muted">{alt_label(a)}</span>' if a["replaces"] else ""
+        when = meta("v" + a["version"], rel[0][1] if rel else "")
+        rows += (
+            f'<tr><td class="name"><img src="img/{a["slug"]}-logo.png" width="24" height="24" alt="">'
+            f'<a href="{a["slug"]}/">{e(a["name"])}</a></td><td>{e(a["line"])}{alt}</td><td>{when}</td></tr>\n'
+        )
+    sections = ""
+    for a in APPS:
+        if a["slug"] == "rsvr-setup":
+            continue
+        rel = latest(a)
+        newest = ""
+        if rel:
+            t, d, f = rel[0]
+            newest = f'<p class="latest">Latest: {meta(t, d)} {e(f)} <a href="{rel_url(a, t)}">Release notes</a></p>'
+        sections += f"""<section class="app" id="{a['slug']}">
+<h2><img src="img/{a['slug']}-logo.png" width="28" height="28" alt=""><a href="{a['slug']}/">{e(a['name'])}</a></h2>
+<p>{e(a['line'])}</p>
+{shot_html("img/" + a['shot'][0], a['shot'][1])}
+{newest}
+<p><a href="{a['slug']}/">More about {e(a['name'])}</a></p>
+</section>
+"""
     why = "".join(f"<p>{e(p)}</p>" for p in HOME["why"])
     org = {"@context": "https://schema.org", "@type": "Organization", "name": "rsvr-apps", "url": SITE + "/", "logo": f"{SITE}/img/rsvr-apps-logo.png", "sameAs": [GH]}
+    smeta = meta("v" + setup["version"], srel[0][1] if srel else "")
     body = f"""<h1>rsvr-apps</h1>
-<p class="line">{e(HOME['line'])}</p>
-<p class="buttons"><a class="btn" href="{GH}/RSVR-Setup/releases">Download RSVR Setup</a></p>
-<p class="muted small">One installer: pick the apps you want and press Install. Or download each app on its own page.</p>
-<div class="promises">{promises}</div>
-<div class="cards">{cards}</div>
-<h2>Why I made these</h2>
+<p class="lede">{e(HOME['intro'])}</p>
+<p class="actions"><a class="dl" href="{GH}/RSVR-Setup/releases">Download RSVR Setup</a> {smeta}</p>
+<table class="apps">
+<thead><tr><th>App</th><th>What it does</th><th>Latest</th></tr></thead>
+<tbody>
+{rows}</tbody>
+</table>
+<h2>How to install</h2>
+<ol>
+<li>Download <a href="{GH}/RSVR-Setup/releases">RSVR Setup</a> and run it. It installs for your user only, so no administrator is needed.</li>
+<li>Tick the apps you want and press Install.</li>
+<li>Start SteamVR. The apps start with it from then on and keep themselves up to date.</li>
+</ol>
+<p class="muted">Rather do it by hand? Each app's page links its own download.</p>
+{sections}
+<h2>Why</h2>
 {why}
 """
     return head(HOME["title"], HOME["description"], SITE + "/", "og-image.png", "", [org]) + body + FOOT
@@ -329,8 +427,8 @@ def home_page():
 
 def not_found():
     body = """<h1>Page not found</h1>
-<p class="line">That page doesn't exist (any more).</p>
-<p class="buttons"><a class="btn" href="/">rsvr-apps home</a></p>
+<p class="lede">That page doesn't exist (any more).</p>
+<p><a href="/">Go to the rsvr-apps home page</a></p>
 """
     # Absolute paths: GitHub Pages serves this for any missing URL.
     page = head("Page not found - rsvr-apps", "Page not found.", SITE + "/404.html", "og-image.png", "/", [])
