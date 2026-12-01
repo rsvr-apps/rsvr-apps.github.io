@@ -94,6 +94,10 @@ APPS = [
                 "The Steam Frame and other inside-out headsets recenter on their own",
                 "RSPlayspace keeps your offset through that",
             ]),
+            ("Boundary", [
+                "Turn SteamVR's boundary off, or dim or hide it",
+                "On the Steam Frame: stop the cameras turning on by themselves, or push the boundary lines out",
+            ]),
         ],
         "coming": "Coming from OVR Advanced Settings? Your settings and saved offsets come over on first start, and RSPlayspace can turn OVRAS's autostart off so the two don't fight.",
         "gallery": [
@@ -192,9 +196,9 @@ HOME = {
 
 NEEDS = {
     "rsoverlay": "Windows, SteamVR",
-    "rsplayspace": "Windows, or Linux x86_64 (new, untested: testers wanted); SteamVR",
-    "rsfacetracking": "Windows, or Linux x86_64 (new, untested: testers wanted); VRChat with OSC on; SteamVR for the dashboard tab",
-    "rsvr-setup": "Windows",
+    "rsplayspace": "Windows, Linux x86_64, or natively on the Steam Frame; SteamVR",
+    "rsfacetracking": "Windows or Linux x86_64 (on the PC that runs VRChat); VRChat with OSC on; SteamVR for the dashboard tab",
+    "rsvr-setup": "Windows, Linux x86_64, or the Steam Frame",
 }
 
 
