@@ -35,6 +35,8 @@ APPS = [
                 "Make a window see-through to keep an eye on the game",
                 "Pin windows to the world, your head or a hand; snap them into a wall",
                 "Save layouts that also put your desktop windows back where they were",
+                "Crop a window to just the part you need",
+                "DJ layout: rekordbox or Serato at deck height in front of you",
             ]),
             ("On your wrist", [
                 "Clock and music controls",
@@ -50,6 +52,7 @@ APPS = [
             ]),
             ("And", [
                 "Notifications from apps like VRCX work unchanged (same API as XSOverlay)",
+                "Runs on Linux and on the Steam Frame itself; settings sync between your Frame and PC",
                 "Shows its own CPU, RAM and GPU use",
                 "Updates itself",
             ]),
@@ -93,6 +96,7 @@ APPS = [
             ("Headsets that recenter themselves", [
                 "The Steam Frame and other inside-out headsets recenter on their own",
                 "RSPlayspace keeps your offset through that",
+                "Runs on the Frame itself too, and keeps its settings in sync with your PC's copy",
             ]),
             ("Boundary", [
                 "Turn SteamVR's boundary off, or dim or hide it",
@@ -195,7 +199,7 @@ HOME = {
 }
 
 NEEDS = {
-    "rsoverlay": "Windows, SteamVR",
+    "rsoverlay": "Windows, Linux x86_64, or natively on the Steam Frame; SteamVR",
     "rsplayspace": "Windows, Linux x86_64, or natively on the Steam Frame; SteamVR",
     "rsfacetracking": "Windows or Linux x86_64 (on the PC that runs VRChat); VRChat with OSC on; SteamVR for the dashboard tab",
     "rsvr-setup": "Windows, Linux x86_64, or the Steam Frame",
@@ -237,7 +241,9 @@ def releases(a, n=3):
         if not tag.startswith("v"):
             continue
         date = _git(a["repo"], "log", "-1", "--format=%cs", tag).strip()
-        notes = _git(a["repo"], "show", f"{tag}:docs/releases/{tag}.md")
+        # Notes edited after tagging (and the published release with them)
+        # live on the main branch; the tag's copy is the fall-back.
+        notes = _git(a["repo"], "show", f"HEAD:docs/releases/{tag}.md") or _git(a["repo"], "show", f"{tag}:docs/releases/{tag}.md")
         first = next((l.strip() for l in notes.splitlines() if l.strip()), "")
         out.append((tag, nice_date(date) if date else "", first))
         if len(out) == n:
