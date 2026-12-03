@@ -44,6 +44,11 @@ APPS = [
                 "CPU, GPU, RAM, VRAM and VR frame rate, red when the game falls behind",
                 "You pick what it shows and arrange it in VR",
             ]),
+            ("Performance log", [
+                "Optional: records how each game ran, with average fps, 1% low and a graph",
+                "CPU and GPU frame times, reprojection, load and GPU temperature",
+                "A CSV per session; nothing leaves your PC",
+            ]),
             ("Keyboard", [
                 "Uses your own keyboard layout; keys really hold down, so it works in games",
                 "Voice typing in many languages, run on your graphics card so the CPU stays free",
@@ -83,6 +88,12 @@ APPS = [
                 "Optionally turn the world with your wrist",
                 "See and nudge your offset in 10 cm steps",
                 "Save offsets by name and bring the last one back at start",
+                "Height buttons: stand tall while you sit, and back",
+            ]),
+            ("Lying down", [
+                "Tilts the world to your head, so you stand upright in it from bed",
+                "Press again and the floor is level and back where it was",
+                "New, and not tried in a headset yet: reports welcome",
             ]),
             ("Turn", [
                 "Snap or smooth turn, bound in SteamVR's controller bindings",
@@ -134,6 +145,7 @@ APPS = [
                 "Avatars made for VRCFaceTracking work unchanged",
                 "Avatars with VRChat's own face tracking work too",
                 "Avatars with neither still get eye tracking",
+                "Pick which tracker drives your eyes and which your face, or leave it on automatic",
                 "Smoothing for eyes and face, so they move like real ones, not jittery",
             ]),
             ("No headset tracking?", [
