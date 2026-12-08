@@ -58,6 +58,8 @@ APPS = [
             ("And", [
                 "Notifications from apps like VRCX work unchanged (same API as XSOverlay)",
                 "Runs on Linux and on the Steam Frame itself; settings sync between your Frame and PC",
+                "In English, German, French, Spanish, Portuguese, Japanese, Russian, Chinese and Korean",
+                "Colour themes, or make your own in a small text file",
                 "Shows its own CPU, RAM and GPU use",
                 "Updates itself",
             ]),
