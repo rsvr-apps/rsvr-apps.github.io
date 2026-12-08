@@ -85,6 +85,7 @@ APPS = [
         "sections": [
             ("Move", [
                 "Hold the grab button and pull the world around you, hand over hand",
+                "Grab speed from 0.25× to 20×, with one-tap presets",
                 "Optionally turn the world with your wrist",
                 "See and nudge your offset in 10 cm steps",
                 "Save offsets by name and bring the last one back at start",
