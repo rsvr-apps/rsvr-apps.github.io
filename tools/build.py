@@ -60,6 +60,7 @@ APPS = [
             ("And", [
                 "Notifications from apps like VRCX work unchanged (same API as XSOverlay), also from your phone if you allow it",
                 "Shortcuts on your joystick or HOTAS for sims; Discord mute and deafen on the wrist",
+                "Spacing presets and saved looks you can switch between",
                 "Runs on Linux and on the Steam Frame itself; settings sync between your Frame and PC",
                 "In English, German, French, Spanish, Portuguese, Japanese, Russian, Chinese and Korean",
                 "Colour themes, or make your own in a small text file",
