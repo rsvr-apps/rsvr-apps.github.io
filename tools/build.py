@@ -117,6 +117,7 @@ APPS = [
                 "Runs on the Frame itself too, and keeps its settings in sync with your PC's copy",
             ]),
             ("Boundary", [
+                "A warning near the walls: shows the boundary and buzzes the controller",
                 "Turn SteamVR's boundary off, or dim or hide it",
                 "On the Steam Frame: stop the cameras turning on by themselves, or push the boundary lines out",
             ]),
