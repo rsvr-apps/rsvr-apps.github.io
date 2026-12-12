@@ -288,6 +288,31 @@ def rel_url(a, tag):
     return f"{GH}/{a['repo']}/releases/tag/{tag}"
 
 
+def dl_urls(a):
+    """(Windows, Linux, all downloads) of the newest release; the first two
+    are None before any release. Asset names follow the release workflow:
+    <Repo>-<tag>-windows-x64.zip (RSVR Setup: .exe), -linux-x64.tar.gz.
+    Pinned to the tag: GitHub's /releases/latest skips pre-releases."""
+    rel = latest(a)
+    every = f"{GH}/{a['repo']}/releases"
+    if not rel:
+        return None, None, every
+    tag = rel[0][0]
+    base = f"{GH}/{a['repo']}/releases/download/{tag}/{a['repo']}-{tag}"
+    win = base + ("-windows-x64.exe" if a["slug"] == "rsvr-setup" else "-windows-x64.zip")
+    return win, base + "-linux-x64.tar.gz", every
+
+
+def dl_links(a):
+    """Direct downloads: a Windows button, a Linux link and the releases page."""
+    win, lin, every = dl_urls(a)
+    if not win:
+        return f'<a class="dl" href="{every}">Download {e(a["name"])}</a>'
+    return (f'<a class="dl" href="{win}">Download for Windows</a> '
+            f'<a href="{lin}">Linux</a> '
+            f'<a href="{every}">All downloads</a>')
+
+
 def head(title, desc, url, image, rel, extra_ld):
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in extra_ld)
     return f"""<!doctype html>
@@ -383,7 +408,7 @@ def app_page(a):
     body = f"""<p class="crumb"><a href="../">rsvr-apps</a> / {e(a['name'])}</p>
 <h1><img src="../img/{a['slug']}-logo.png" width="44" height="44" alt="">{e(a['name'])}</h1>
 <p class="lede">{e(a['line'])}</p>
-<p class="actions"><a class="dl" href="{GH}/{a['repo']}/releases">Download {e(a['name'])}</a> <a href="{GH}/{a['repo']}">Source on GitHub</a></p>
+<p class="actions">{dl_links(a)} <a href="{GH}/{a['repo']}">Source on GitHub</a></p>
 <dl class="facts">{dl}</dl>
 {shot_html("../img/" + shot, alt, tall)}
 <h2>What it does</h2>
@@ -435,7 +460,7 @@ def home_page():
     smeta = meta("v" + setup["version"], srel[0][1] if srel else "")
     body = f"""<h1>rsvr-apps</h1>
 <p class="lede">{e(HOME['intro'])}</p>
-<p class="actions"><a class="dl" href="{GH}/RSVR-Setup/releases">Download RSVR Setup</a> {smeta}</p>
+<p class="actions">{dl_links(setup)} {smeta}</p>
 <table class="apps">
 <thead><tr><th>App</th><th>What it does</th><th>Latest</th></tr></thead>
 <tbody>
@@ -443,7 +468,7 @@ def home_page():
 </table>
 <h2>How to install</h2>
 <ol>
-<li>Download <a href="{GH}/RSVR-Setup/releases">RSVR Setup</a> and run it. It installs for your user only, so no administrator is needed.</li>
+<li>Download <a href="rsvr-setup/">RSVR Setup</a> (the button above) and run it. It installs for your user only, so no administrator is needed.</li>
 <li>Tick the apps you want and press Install.</li>
 <li>Start SteamVR. The apps start with it from then on and keep themselves up to date.</li>
 </ol>
@@ -490,9 +515,21 @@ def readme_intro(a):
     rel = f"{GH}/{a['repo']}/releases"
     tags = ([alt_label(a, bold=True)] if a["replaces"] else [])
     tags += ([] if a.get("replaces_paid") else ["Free"]) + ["Windows", "SteamVR", "MIT OR Apache-2.0"]
-    links = f"**[Download]({rel})** · [Website]({SITE}/{a['slug']}/)"
+    win, lin, _ = dl_urls(a)
+    links = f"[All downloads]({rel}) · [Website]({SITE}/{a['slug']}/)"
     if a["slug"] != "rsvr-setup":
         links += f" · or install with [RSVR Setup]({GH}/RSVR-Setup/releases)"
+    badge = "https://img.shields.io/badge/Download-{}-{}?style=for-the-badge&logo={}&logoColor={}"
+    buttons = []
+    if win:
+        buttons = [
+            "<p align=\"center\">",
+            f'<a href="{win}"><img src="{badge.format("Windows", "0078D6", "windows", "white")}" alt="Download for Windows"></a>',
+            "&nbsp;",
+            f'<a href="{lin}"><img src="{badge.format("Linux", "FCC624", "linux", "black")}" alt="Download for Linux"></a>',
+            "</p>",
+            "",
+        ]
     out = [
         START,
         f'<p align="center"><img src="docs/brand/{a["slug"]}-logo-1024.png" width="96" alt=""></p>',
@@ -503,6 +540,7 @@ def readme_intro(a):
         "",
         " · ".join(tags),
         "",
+        *buttons,
         links,
         "",
         f"> {STATUS[a['slug']]} Reports welcome: [issues]({GH}/{a['repo']}/issues).",
