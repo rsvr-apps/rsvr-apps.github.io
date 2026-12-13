@@ -96,6 +96,7 @@ APPS = [
                 "See and nudge your offset in 10 cm steps",
                 "Save offsets by name and bring the last one back at start",
                 "Height buttons: stand tall while you sit, and back",
+                "Fling and gravity: let go mid-swing to glide or spin on, jump and fall back to the floor (off by default)",
             ]),
             ("Lying down", [
                 "Tilts the world to your head, so you stand upright in it from bed",
