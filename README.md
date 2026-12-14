@@ -5,9 +5,10 @@ RSPlayspace, RSFaceTracking and RSVR Setup. Published with GitHub Pages at
 <https://rsvr-apps.github.io/>. Plain static HTML and CSS: no framework, no
 build step, no trackers, no cookies, no third-party scripts or fonts.
 
-It exists so people searching for an "XSOverlay alternative", an "OVR
-Advanced Settings alternative" or a "VRCFaceTracking alternative" find the
-apps through a search engine.
+It exists so people searching for a SteamVR desktop overlay, a playspace
+mover or face tracking for VRChat find the apps through a search engine.
+Like the Steam store rules, the site and the READMEs describe the apps on
+their own and never name other products.
 
 ## Layout
 

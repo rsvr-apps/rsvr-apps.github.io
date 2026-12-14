@@ -22,10 +22,8 @@ APPS = [
         "repo": "RSOverlay",
         "version": "0.2.0-beta.12",
         "line": "Your desktop and windows in VR, with a wrist toolbar, a keyboard and voice typing.",
-        "replaces": "XSOverlay",
-        "replaces_paid": True,
-        "title": "RSOverlay: a free XSOverlay alternative for SteamVR",
-        "description": "RSOverlay puts your desktop and windows in VR, with a wrist toolbar, a VR keyboard and voice typing. A free, open-source XSOverlay alternative that imports your XSOverlay settings.",
+        "title": "RSOverlay: your desktop and windows in SteamVR",
+        "description": "RSOverlay puts your desktop and windows in VR, with a wrist toolbar, a VR keyboard and voice typing. Free and open source, and light on your PC.",
         "shot": ("rsoverlay-vr-work.webp", "RSOverlay in VR: windows around you, the wrist toolbar and the keyboard"),
         "teaser": ["Any monitor or window in VR", "Clock, music and batteries on your wrist", "Keyboard with voice typing"],
         "sections": [
@@ -58,7 +56,7 @@ APPS = [
                 "Saved keyboard set-ups that follow your view or go with a layout",
             ]),
             ("And", [
-                "Notifications from apps like VRCX work unchanged (same API as XSOverlay), also from your phone if you allow it",
+                "Notifications from apps like VRCX, also from your phone if you allow it",
                 "Shortcuts on your joystick or HOTAS for sims; Discord mute and deafen on the wrist",
                 "Spacing presets and saved looks you can switch between",
                 "Runs on Linux and on the Steam Frame itself; settings sync between your Frame and PC",
@@ -68,14 +66,13 @@ APPS = [
                 "Updates itself",
             ]),
         ],
-        "coming": "Coming from XSOverlay? RSOverlay imports your XSOverlay settings and controller binds.",
         "gallery": [
             ("rsoverlay-vr-gaming.webp", "A guide next to your wrist toolbar while you play"),
             ("rsoverlay-vr-social.webp", "VRChat chatbox and the keyboard"),
             ("rsoverlay-vr-wrist-compact.webp", "The wrist toolbar"),
             ("rsoverlay-vr-dashboard.webp", "The dashboard: music, PC performance and batteries"),
         ],
-        "why": "XSOverlay is paid and closed source. I wanted an overlay anyone can use for free, read and fix, and that shows its own CPU, RAM and GPU use, so you can check it isn't slowing your game.",
+        "why": "I wanted an overlay anyone can use for free, read and fix, and that shows its own CPU, RAM and GPU use, so you can check it isn't slowing your game.",
     },
     {
         "slug": "rsplayspace",
@@ -83,9 +80,8 @@ APPS = [
         "repo": "RSPlayspace",
         "version": "0.1.0-beta.5",
         "line": "Move, turn and level your SteamVR playspace.",
-        "replaces": "OVR Advanced Settings",
-        "title": "RSPlayspace: an OVR Advanced Settings alternative for moving your playspace",
-        "description": "RSPlayspace moves, turns and levels your SteamVR playspace: grab the world, turn, fix the floor, auto-turn at walls. Free and open source: an alternative to OpenVR Advanced Settings.",
+        "title": "RSPlayspace: move, turn and level your SteamVR playspace",
+        "description": "RSPlayspace moves, turns and levels your SteamVR playspace: grab the world, turn, fix the floor, auto-turn at walls. Free and open source.",
         "shot": ("rsplayspace-dashboard-move.webp", "RSPlayspace's Move page in the SteamVR dashboard"),
         "teaser": ["Grab the world and pull yourself around", "Snap, smooth and auto-turn", "Fix your floor height"],
         "sections": [
@@ -123,14 +119,13 @@ APPS = [
                 "On the Steam Frame: stop the cameras turning on by themselves, or push the boundary lines out",
             ]),
         ],
-        "coming": "Coming from OVR Advanced Settings? Your settings and saved offsets come over on first start, and RSPlayspace can turn OVRAS's autostart off so the two don't fight.",
         "gallery": [
             ("rsplayspace-dashboard-turn.webp", "Snap and smooth turn"),
             ("rsplayspace-dashboard-autoturn.webp", "Auto-turn at walls"),
             ("rsplayspace-dashboard-floor.webp", "Fix floor"),
             ("rsplayspace-dashboard-profiles.webp", "Saved offsets"),
         ],
-        "why": "OVR Advanced Settings is a big settings suite, and I only used it to move my playspace. Headsets that recenter themselves, like the Steam Frame, also need an offset that survives that. RSPlayspace does just that one job.",
+        "why": "I only needed to move my playspace, not a whole settings suite. Headsets that recenter themselves, like the Steam Frame, also need an offset that survives that. RSPlayspace does just that one job.",
     },
     {
         "slug": "rsfacetracking",
@@ -138,11 +133,10 @@ APPS = [
         "repo": "RSFaceTracking",
         "version": "0.1.0-beta.3",
         "line": "Eye and face tracking for your VRChat avatar.",
-        "replaces": "VRCFaceTracking",
-        "title": "RSFaceTracking: a VRCFaceTracking alternative for VRChat",
-        "description": "RSFaceTracking sends eye and face tracking to VRChat from the Steam Frame, Quest Pro, Pico, Vive, PS VR2, Pimax, Varjo and more, or an iPhone or webcam. Free and open source: an alternative to VRCFaceTracking.",
+        "title": "RSFaceTracking: eye and face tracking for VRChat",
+        "description": "RSFaceTracking sends eye and face tracking to VRChat from the Steam Frame, Quest Pro, Pico, Vive, PS VR2, Pimax, Varjo and more, or an iPhone or webcam. Free and open source.",
         "shot": ("rsfacetracking-dashboard-status.webp", "RSFaceTracking showing your eyes and face live"),
-        "teaser": ["Every popular headset built in", "Works with VRCFaceTracking avatars", "Live preview of your eyes and face"],
+        "teaser": ["Every popular headset built in", "Works with face-tracking avatars", "Live preview of your eyes and face"],
         "sections": [
             ("Headsets", [
                 "Steam Frame, Bigscreen Beyond 2e, Quest Pro, PICO 4 Pro",
@@ -151,7 +145,7 @@ APPS = [
                 "All built in: nothing extra to install per headset",
             ]),
             ("Your avatar", [
-                "Avatars made for VRCFaceTracking work unchanged",
+                "Community face-tracking avatars work unchanged",
                 "Avatars with VRChat's own face tracking work too",
                 "Avatars with neither still get eye tracking",
                 "Pick which tracker drives your eyes and which your face, or leave it on automatic",
@@ -166,7 +160,6 @@ APPS = [
                 "No telemetry; updates itself",
             ]),
         ],
-        "coming": "Coming from VRCFaceTracking? No modules to install. Just quit VRCFaceTracking first, as both use the same ports.",
         "note": "Tested on the Steam Frame so far; the other headsets are built from their published formats and should work. Reports welcome on GitHub.",
         "gallery": [
             ("rsfacetracking-dashboard-sources.webp", "Sources: each headset shows if it's connected"),
@@ -174,7 +167,7 @@ APPS = [
             ("rsfacetracking-dashboard-sources-phone.webp", "Phone and webcam sources"),
             ("rsfacetracking-dashboard-settings.webp", "Settings"),
         ],
-        "why": "VRCFaceTracking had a run of buggy releases, needs a separate module for each headset and sends crash reports to a third party. RSFaceTracking is one small app with every headset built in and no telemetry.",
+        "why": "I wanted one small app with every headset built in, nothing extra to install per headset, and no telemetry.",
     },
     {
         "slug": "rsvr-setup",
@@ -182,7 +175,6 @@ APPS = [
         "repo": "RSVR-Setup",
         "version": "0.1.0-beta.2",
         "line": "Installs any of the three apps in one go.",
-        "replaces": None,
         "title": "RSVR Setup: install RSOverlay, RSPlayspace and RSFaceTracking",
         "description": "One installer for RSOverlay, RSPlayspace and RSFaceTracking: tick the apps, press Install. No admin needed; they start with SteamVR.",
         "shot": ("rsvr-setup-setup-fresh.webp", "RSVR Setup with all three apps ticked"),
@@ -200,7 +192,6 @@ APPS = [
                 "Keeps your settings unless you tick the box",
             ]),
         ],
-        "coming": None,
         "gallery": [
             ("rsvr-setup-setup-installing.webp", "Installing"),
             ("rsvr-setup-setup-main.webp", "Installed, with an update waiting"),
@@ -211,7 +202,7 @@ APPS = [
 
 HOME = {
     "title": "rsvr-apps: free, open-source SteamVR apps",
-    "description": "Free, open-source SteamVR apps: alternatives to XSOverlay, OVR Advanced Settings and VRCFaceTracking, written in Rust.",
+    "description": "Free, open-source SteamVR apps written in Rust: a desktop overlay, a playspace mover and face tracking for VRChat.",
     "intro": "A small set of SteamVR apps written in Rust: an overlay, a playspace mover and face tracking for VRChat, plus an installer for all three. They're free, open source and in beta.",
     "why": [
         "I made these because the tools I used in VR were heavy, closed source, or got in the way. So I rewrote the ones I use, from scratch, in Rust.",
@@ -225,13 +216,6 @@ NEEDS = {
     "rsfacetracking": "Windows or Linux x86_64 (on the PC that runs VRChat); VRChat with OSC on; SteamVR for the dashboard tab",
     "rsvr-setup": "Windows, Linux x86_64, or the Steam Frame",
 }
-
-
-def alt_label(a, bold=False):
-    """'Free alternative to X' only where X is paid (XSOverlay); the others
-    (OVR Advanced Settings, VRCFaceTracking) are free too."""
-    name = f"**{a['replaces']}**" if bold else e(a["replaces"])
-    return ("Free alternative to " if a.get("replaces_paid") else "Alternative to ") + name
 
 
 def e(s):
@@ -397,8 +381,6 @@ def app_page(a):
     if rel and rel[0][1]:
         facts.append(("Released", e(rel[0][1])))
     facts.append(("Needs", e(NEEDS[a["slug"]])))
-    if a["replaces"]:
-        facts.append(("Replaces", e(a["replaces"]) + (" (paid)" if a.get("replaces_paid") else "")))
     facts.append(("Licence", "MIT or Apache-2.0"))
     facts.append(("Source", f'<a href="{GH}/{a["repo"]}">github.com/rsvr-apps/{e(a["repo"])}</a>'))
     if a["slug"] != "rsvr-setup":
@@ -433,11 +415,10 @@ def home_page():
     rows = ""
     for a in APPS:
         rel = latest(a)
-        alt = f'<br><span class="muted">{alt_label(a)}</span>' if a["replaces"] else ""
         when = meta("v" + a["version"], rel[0][1] if rel else "")
         rows += (
             f'<tr><td class="name"><img src="img/{a["slug"]}-logo.png" width="24" height="24" alt="">'
-            f'<a href="{a["slug"]}/">{e(a["name"])}</a></td><td>{e(a["line"])}{alt}</td><td>{when}</td></tr>\n'
+            f'<a href="{a["slug"]}/">{e(a["name"])}</a></td><td>{e(a["line"])}</td><td>{when}</td></tr>\n'
         )
     sections = ""
     for a in APPS:
@@ -514,8 +495,7 @@ def repo_img(a, site_name):
 
 def readme_intro(a):
     rel = f"{GH}/{a['repo']}/releases"
-    tags = ([alt_label(a, bold=True)] if a["replaces"] else [])
-    tags += ([] if a.get("replaces_paid") else ["Free"]) + ["Windows", "SteamVR", "MIT OR Apache-2.0"]
+    tags = ["Free", "Windows", "SteamVR", "MIT OR Apache-2.0"]
     win, lin, _ = dl_urls(a)
     links = f"[All downloads]({rel}) · [Website]({SITE}/{a['slug']}/)"
     if a["slug"] != "rsvr-setup":
@@ -562,7 +542,8 @@ def readme_intro(a):
         if i == 0:
             out += ["| " + " | ".join(" " for _ in pair) + " |", "|" + "---|" * len(pair)]
         out.append("| " + " | ".join(f"![{c}]({repo_img(a, s)})<br>{c}" for s, c in pair) + " |")
-    out += ["", "## Why I made it", "", a["why"], "", END]
+    out += ["", "## Why I made it", "", a["why"], ""]
+    out += [END]
     return "\n".join(out) + "\n"
 
 

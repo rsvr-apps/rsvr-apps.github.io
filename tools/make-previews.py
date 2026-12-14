@@ -91,8 +91,8 @@ def site_preview():
     y = 232 * S
     for line in wrap(d, "Small, fast VR apps for SteamVR. Free, open source, no telemetry.", font("r", 38), 1000):
         d.text((72 * S, y), line, font=font("r", 38), fill=MUTED); y += 54 * S
-    cards = [("rsoverlay", "RSOverlay", "XSOverlay alternative"), ("rsplayspace", "RSPlayspace", "OVR Advanced Settings alternative"),
-             ("rsfacetracking", "RSFaceTracking", "VRCFaceTracking alternative"), ("rsvr-setup", "RSVR Setup", "One installer")]
+    cards = [("rsoverlay", "RSOverlay", "Desktop overlay"), ("rsplayspace", "RSPlayspace", "Playspace mover"),
+             ("rsfacetracking", "RSFaceTracking", "Face tracking"), ("rsvr-setup", "RSVR Setup", "One installer")]
     cw, gap, x0, y0, ch = 270, 20, 72, 366, 202
     for i, (slug, n, sub) in enumerate(cards):
         x = x0 + i * (cw + gap)
@@ -113,9 +113,9 @@ def save(im, path):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out"); a = ap.parse_args()
     jobs = {
-        "rsoverlay": app_preview("rsoverlay", "RSOverlay", "Your desktop, windows and widgets in VR, with a wrist toolbar and VR keyboard.", "XSOverlay alternative", "vr-work"),
-        "rsplayspace": app_preview("rsplayspace", "RSPlayspace", "Move, turn and level your SteamVR playspace.", "OVR Advanced Settings alternative", "dashboard-move"),
-        "rsfacetracking": app_preview("rsfacetracking", "RSFaceTracking", "Eye and face tracking for VRChat, on most headsets or a phone.", "VRCFaceTracking alternative", "dashboard-status"),
+        "rsoverlay": app_preview("rsoverlay", "RSOverlay", "Your desktop, windows and widgets in VR, with a wrist toolbar and VR keyboard.", "Desktop overlay", "vr-work"),
+        "rsplayspace": app_preview("rsplayspace", "RSPlayspace", "Move, turn and level your SteamVR playspace.", "Playspace mover", "dashboard-move"),
+        "rsfacetracking": app_preview("rsfacetracking", "RSFaceTracking", "Eye and face tracking for VRChat, on most headsets or a phone.", "Face tracking", "dashboard-status"),
         "rsvr-setup": app_preview("rsvr-setup", "RSVR Setup", "One installer for all three apps. No admin needed.", "Free, open source", "setup-main", crop_top=True),
     }
     for slug, im in jobs.items():
