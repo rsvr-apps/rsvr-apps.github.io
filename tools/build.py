@@ -206,7 +206,7 @@ HOME = {
     "intro": "A small set of SteamVR apps written in Rust: an overlay, a playspace mover and face tracking for VRChat, plus an installer for all three. They're free, open source and in beta.",
     "why": [
         "I made these because the tools I used in VR were heavy, closed source, or got in the way. So I rewrote the ones I use, from scratch, in Rust.",
-        "They don't collect anything: the only thing that goes online is the update check against GitHub. They start with SteamVR and update themselves.",
+        "They don't collect anything. They go online to check GitHub for updates. RSOverlay also reads VRChat's public status page while you have it showing, downloads the voice typing model if you use that, and talks to Discord if you turn on Rich Presence. They start with SteamVR and update themselves.",
     ],
 }
 
