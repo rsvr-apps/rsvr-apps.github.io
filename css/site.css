@@ -79,7 +79,7 @@ a.dl:hover { opacity: 0.85; }
 
 /* screenshots */
 figure.shot { margin: 18px 0; }
-figure.shot img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px; background: #000; }
+figure.shot img, figure.shot video { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px; background: #000; }
 figure.shot.tall img { max-width: 560px; }
 figure.shot figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }

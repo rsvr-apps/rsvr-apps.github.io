@@ -7,7 +7,7 @@ import argparse, os
 from PIL import Image
 
 SHOTS = {
-    "rsoverlay": ("RSOverlay", ["vr-work", "vr-dashboard", "vr-social", "vr-gaming", "vr-wrist-compact"]),
+    "rsoverlay": ("RSOverlay", ["vr-work", "vr-dashboard", "vr-social", "vr-gaming", "vr-wrist-compact", "vr-wrist-expanded"]),
     "rsplayspace": ("RSPlayspace", ["dashboard-move", "dashboard-turn", "dashboard-autoturn", "dashboard-floor", "dashboard-profiles"]),
     "rsfacetracking": ("RSFaceTracking", ["dashboard-status", "dashboard-sources", "dashboard-sources-more", "dashboard-sources-phone", "dashboard-settings"]),
     "rsvr-setup": ("RSVR-Setup", ["setup-main", "setup-fresh", "setup-installing", "setup-steamvr-running", "setup-remove"]),

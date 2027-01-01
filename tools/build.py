@@ -24,7 +24,9 @@ APPS = [
         "line": "Your desktop and windows in VR, with a wrist toolbar, a keyboard and voice typing.",
         "title": "RSOverlay: your desktop and windows in SteamVR",
         "description": "RSOverlay puts your desktop and windows in VR, with a wrist toolbar, a VR keyboard and voice typing. Free and open source, and light on your PC.",
-        "shot": ("rsoverlay-vr-work.webp", "RSOverlay in VR: windows around you, the wrist toolbar and the keyboard"),
+        "shot": ("rsoverlay-vr-work.webp", "Both your monitors in VR, with a full-size keyboard"),
+        # A video for the site, an animated picture (docs/store/) for the README.
+        "video": ("rsoverlay-tour.mp4", "rsoverlay-tour-poster.webp", "tour.webp", "RSOverlay in VR: monitors around you, music and lyrics on your wrist, and a keyboard"),
         "teaser": ["Any monitor or window in VR", "Clock, music and batteries on your wrist", "Keyboard with voice typing"],
         "sections": [
             ("Windows in VR", [
@@ -70,9 +72,11 @@ APPS = [
             ]),
         ],
         "gallery": [
+            ("rsoverlay-vr-work.webp", "Both your monitors in VR, with a full-size keyboard"),
             ("rsoverlay-vr-gaming.webp", "A guide next to your wrist toolbar while you play"),
-            ("rsoverlay-vr-social.webp", "VRChat chatbox and the keyboard"),
-            ("rsoverlay-vr-wrist-compact.webp", "The wrist toolbar"),
+            ("rsoverlay-vr-social.webp", "Chat, the keyboard, VRChat's server status and your notifications"),
+            ("rsoverlay-vr-wrist-compact.webp", "Your wrist: music with lyrics, batteries and your PC"),
+            ("rsoverlay-vr-wrist-expanded.webp", "More opens every button and your saved layouts"),
             ("rsoverlay-vr-dashboard.webp", "The dashboard: music, PC performance and batteries"),
         ],
         "why": "I wanted an overlay anyone can use for free, read and fix, and that shows its own CPU, RAM and GPU use, so you can check it isn't slowing your game.",
@@ -98,8 +102,8 @@ APPS = [
                 "Fling and gravity: let go mid-swing to glide or spin on, jump and fall back to the floor (off by default)",
             ]),
             ("On your desktop", [
-                "The same settings in a normal window, before, during or after VR",
-                "Opens with SteamVR and closes with it, if you like",
+                "The same settings in a normal window, before or during VR",
+                "Closes with SteamVR, and opens with it if you like",
             ]),
             ("Lying down", [
                 "Tilts the world to your head, so you stand upright in it from bed",
@@ -372,6 +376,10 @@ def shot_html(src, alt, tall=False, caption=None):
     return f'<figure class="shot{" tall" if tall else ""}"><img src="{src}" width="1280" height="{h}" alt="{e(alt)}" loading="lazy">{cap}</figure>'
 
 
+def video_html(src, poster, alt):
+    return f'<figure class="shot"><video src="{src}" poster="{poster}" width="1280" height="720" aria-label="{e(alt)}" autoplay muted loop playsinline controls></video></figure>'
+
+
 def meta(tag, date):
     return f'<span class="meta">{e(tag)}{" · " + e(date) if date else ""}</span>'
 
@@ -385,6 +393,10 @@ def app_page(a):
     )
     coming = f'<p class="note">{e(a["coming"])}</p>' if a.get("coming") else ""
     note = f'<p class="note">{e(a["note"])}</p>' if a.get("note") else ""
+    if v := a.get("video"):
+        hero = video_html("../img/" + v[0], "../img/" + v[1], v[3])
+    else:
+        hero = shot_html("../img/" + shot, alt, tall)
     gallery = "".join(shot_html("../img/" + s, c, tall, c) for s, c in a["gallery"])
     facts = [("Version", e(a["version"]))]
     if rel and rel[0][1]:
@@ -402,7 +414,7 @@ def app_page(a):
 <p class="lede">{e(a['line'])}</p>
 <p class="actions">{dl_links(a)} <a href="{GH}/{a['repo']}">Source on GitHub</a></p>
 <dl class="facts">{dl}</dl>
-{shot_html("../img/" + shot, alt, tall)}
+{hero}
 <h2>What it does</h2>
 {secs}
 {coming}{note}
@@ -535,7 +547,7 @@ def readme_intro(a):
         "",
         f"> {STATUS[a['slug']]} Reports welcome: [issues]({GH}/{a['repo']}/issues).",
         "",
-        f"![{a['shot'][1]}]({repo_img(a, a['shot'][0])})",
+        f"![{a['video'][3]}](docs/store/{a['video'][2]})" if a.get("video") else f"![{a['shot'][1]}]({repo_img(a, a['shot'][0])})",
         "",
         "## What it does",
         "",
