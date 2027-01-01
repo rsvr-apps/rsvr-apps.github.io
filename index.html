@@ -29,8 +29,8 @@
 <table class="apps">
 <thead><tr><th>App</th><th>What it does</th><th>Latest</th></tr></thead>
 <tbody>
-<tr><td class="name"><img src="img/rsoverlay-logo.png" width="24" height="24" alt=""><a href="rsoverlay/">RSOverlay</a></td><td>Your desktop and windows in VR, with a wrist toolbar, a keyboard and voice typing.</td><td><span class="meta">v0.2.0-beta.51 · 31 Dec 2026</span></td></tr>
-<tr><td class="name"><img src="img/rsplayspace-logo.png" width="24" height="24" alt=""><a href="rsplayspace/">RSPlayspace</a></td><td>Move, turn and level your SteamVR playspace.</td><td><span class="meta">v0.1.0-beta.20 · 14 Dec 2026</span></td></tr>
+<tr><td class="name"><img src="img/rsoverlay-logo.png" width="24" height="24" alt=""><a href="rsoverlay/">RSOverlay</a></td><td>Your desktop and windows in VR, with a wrist toolbar, a keyboard and voice typing.</td><td><span class="meta">v0.2.0-beta.54 · 1 Jan 2027</span></td></tr>
+<tr><td class="name"><img src="img/rsplayspace-logo.png" width="24" height="24" alt=""><a href="rsplayspace/">RSPlayspace</a></td><td>Move, turn and level your SteamVR playspace.</td><td><span class="meta">v0.1.0-beta.22 · 1 Jan 2027</span></td></tr>
 <tr><td class="name"><img src="img/rsfacetracking-logo.png" width="24" height="24" alt=""><a href="rsfacetracking/">RSFaceTracking</a></td><td>Eye and face tracking for your VRChat avatar.</td><td><span class="meta">v0.1.0-beta.13 · 14 Dec 2026</span></td></tr>
 <tr><td class="name"><img src="img/rsvr-setup-logo.png" width="24" height="24" alt=""><a href="rsvr-setup/">RSVR Setup</a></td><td>Installs any of the three apps in one go.</td><td><span class="meta">v0.1.0-beta.7 · 12 Dec 2026</span></td></tr>
 </tbody>
@@ -46,14 +46,14 @@
 <h2><img src="img/rsoverlay-logo.png" width="28" height="28" alt=""><a href="rsoverlay/">RSOverlay</a></h2>
 <p>Your desktop and windows in VR, with a wrist toolbar, a keyboard and voice typing.</p>
 <figure class="shot"><img src="img/rsoverlay-vr-work.webp" width="1280" height="720" alt="RSOverlay in VR: windows around you, the wrist toolbar and the keyboard" loading="lazy"></figure>
-<p class="latest">Latest: <span class="meta">v0.2.0-beta.51 · 31 Dec 2026</span> Fifty-third test build: the cursor holds still when you spam click, and the New Year list has every time zone. <a href="https://github.com/rsvr-apps/RSOverlay/releases/tag/v0.2.0-beta.51">Release notes</a></p>
+<p class="latest">Latest: <span class="meta">v0.2.0-beta.54 · 1 Jan 2027</span> Fifty-sixth test build: lyrics on your wrist, in time with the song. <a href="https://github.com/rsvr-apps/RSOverlay/releases/tag/v0.2.0-beta.54">Release notes</a></p>
 <p><a href="rsoverlay/">More about RSOverlay</a></p>
 </section>
 <section class="app" id="rsplayspace">
 <h2><img src="img/rsplayspace-logo.png" width="28" height="28" alt=""><a href="rsplayspace/">RSPlayspace</a></h2>
 <p>Move, turn and level your SteamVR playspace.</p>
 <figure class="shot"><img src="img/rsplayspace-dashboard-move.webp" width="1280" height="720" alt="RSPlayspace&#x27;s Move page in the SteamVR dashboard" loading="lazy"></figure>
-<p class="latest">Latest: <span class="meta">v0.1.0-beta.20 · 14 Dec 2026</span> Twentieth test build: each headset keeps its own offset. <a href="https://github.com/rsvr-apps/RSPlayspace/releases/tag/v0.1.0-beta.20">Release notes</a></p>
+<p class="latest">Latest: <span class="meta">v0.1.0-beta.22 · 1 Jan 2027</span> Twenty-second test build: RSPlayspace has a window on your desktop. <a href="https://github.com/rsvr-apps/RSPlayspace/releases/tag/v0.1.0-beta.22">Release notes</a></p>
 <p><a href="rsplayspace/">More about RSPlayspace</a></p>
 </section>
 <section class="app" id="rsfacetracking">
@@ -65,7 +65,7 @@
 </section>
 
 <h2>Why</h2>
-<p>I made these because the tools I used in VR were heavy, closed source, or got in the way. So I rewrote the ones I use, from scratch, in Rust.</p><p>They don&#x27;t collect anything. They go online to check GitHub for updates. RSOverlay also reads VRChat&#x27;s public status page while you have it showing, downloads the voice typing model if you use that, and talks to Discord if you turn on Rich Presence. They start with SteamVR and update themselves.</p>
+<p>I made these because the tools I used in VR were heavy, closed source, or got in the way. So I rewrote the ones I use, from scratch, in Rust.</p><p>They don&#x27;t collect anything. They go online to check GitHub for updates. RSOverlay also reads VRChat&#x27;s public status page while VRChat runs (you can turn that off), looks up song lyrics if you turn that on (it sends the title and artist to lrclib.net), downloads the voice typing model if you use that, and talks to Discord if you turn on Rich Presence. They start with SteamVR and update themselves.</p>
 </main>
 <footer class="wrap">MIT or Apache-2.0 · Windows and SteamVR · no cookies or trackers on this site · source on <a href="https://github.com/rsvr-apps">github.com/rsvr-apps</a></footer>
 </body>

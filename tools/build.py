@@ -32,6 +32,7 @@ APPS = [
                 "Click, drag and scroll on the real window with your laser",
                 "Make a window see-through to keep an eye on the game",
                 "Pin windows to the world, your head or a hand; snap them into a wall",
+                "Angle a window in place so it faces you, or stretch it to fit more",
                 "Save layouts that also put your desktop windows back where they were",
                 "Grid: gather every window into tidy rows in front of you",
                 "Crop a window to just the part you need",
@@ -39,6 +40,8 @@ APPS = [
             ]),
             ("On your wrist", [
                 "Clock and music controls",
+                "Lyrics that roll along with the song, for Spotify, Apple Music and other players",
+                "VRChat's server status, and an alert when VRChat reports a problem",
                 "Battery levels for your headset, controllers and trackers, with time left",
                 "CPU, GPU, RAM, VRAM and VR frame rate, red when the game falls behind",
                 "You pick what it shows and arrange it in VR",
@@ -93,6 +96,10 @@ APPS = [
                 "Save offsets by name and bring the last one back at start",
                 "Height buttons: stand tall while you sit, and back",
                 "Fling and gravity: let go mid-swing to glide or spin on, jump and fall back to the floor (off by default)",
+            ]),
+            ("On your desktop", [
+                "The same settings in a normal window, before, during or after VR",
+                "Opens with SteamVR and closes with it, if you like",
             ]),
             ("Lying down", [
                 "Tilts the world to your head, so you stand upright in it from bed",
@@ -206,7 +213,7 @@ HOME = {
     "intro": "A small set of SteamVR apps written in Rust: an overlay, a playspace mover and face tracking for VRChat, plus an installer for all three. They're free, open source and in beta.",
     "why": [
         "I made these because the tools I used in VR were heavy, closed source, or got in the way. So I rewrote the ones I use, from scratch, in Rust.",
-        "They don't collect anything. They go online to check GitHub for updates. RSOverlay also reads VRChat's public status page while you have it showing, downloads the voice typing model if you use that, and talks to Discord if you turn on Rich Presence. They start with SteamVR and update themselves.",
+        "They don't collect anything. They go online to check GitHub for updates. RSOverlay also reads VRChat's public status page while VRChat runs (you can turn that off), looks up song lyrics if you turn that on (it sends the title and artist to lrclib.net), downloads the voice typing model if you use that, and talks to Discord if you turn on Rich Presence. They start with SteamVR and update themselves.",
     ],
 }
 
@@ -246,9 +253,11 @@ def releases(a, n=3):
         if not tag.startswith("v"):
             continue
         date = _git(a["repo"], "log", "-1", "--format=%cs", tag).strip()
-        # Notes edited after tagging (and the published release with them)
-        # live on the main branch; the tag's copy is the fall-back.
-        notes = _git(a["repo"], "show", f"HEAD:docs/releases/{tag}.md") or _git(a["repo"], "show", f"{tag}:docs/releases/{tag}.md")
+        # The main branch has the notes as last edited. A version without
+        # any there was withdrawn or never came out.
+        notes = _git(a["repo"], "show", f"HEAD:docs/releases/{tag}.md")
+        if not notes:
+            continue
         first = next((l.strip() for l in notes.splitlines() if l.strip()), "")
         out.append((tag, nice_date(date) if date else "", first))
         if len(out) == n:
