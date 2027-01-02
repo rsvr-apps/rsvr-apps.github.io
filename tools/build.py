@@ -33,6 +33,7 @@ APPS = [
                 "Mirror any monitor or a single window, several at once",
                 "Click, drag and scroll on the real window with your laser",
                 "Make a window see-through to keep an eye on the game",
+                "Windows open in front of you, wherever you turned or walked",
                 "Pin windows to the world, your head or a hand; snap them into a wall",
                 "Angle a window in place so it faces you, or stretch it to fit more",
                 "Save layouts that also put your desktop windows back where they were",
