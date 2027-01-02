@@ -43,7 +43,7 @@ APPS = [
             ]),
             ("On your wrist", [
                 "Clock and music controls",
-                "Lyrics that roll along with the song, for Spotify, Apple Music and other players",
+                "Lyrics that roll along with the song, for Spotify, Apple Music and other players and music sites",
                 "VRChat's server status, and an alert when VRChat reports a problem",
                 "Battery levels for your headset, controllers and trackers, with time left",
                 "CPU, GPU, RAM, VRAM and VR frame rate, red when the game falls behind",
@@ -56,6 +56,7 @@ APPS = [
             ]),
             ("Keyboard", [
                 "Uses your own keyboard layout; keys really hold down, so it works in games",
+                "Opens where you had it around you, wherever you turned or walked",
                 "Voice typing in many languages, run on your graphics card so the CPU stays free",
                 "VRChat chatbox mode",
                 "Silent mode with haptics only",
